@@ -289,7 +289,7 @@ footer p{margin:.45em 0}
       <div id="progressBar"></div>
     </div>
     <p class="saved-hint" id="progressHint">打勾、評分和筆記會存在這台裝置上，重新開啟還在。</p>
-    <p class="saved-hint">點卡片上的星星給個人評分，再點同一顆取消；評 3 顆星（含）以下，該店會直接從小書移除。</p>
+    <p class="saved-hint">點卡片上的星星給個人評分，再點同一顆取消；評 2 顆星（含）以下，該店會直接從小書移除；評 3 顆星會保留。</p>
   </section>
 
 
@@ -318,7 +318,7 @@ footer p{margin:.45em 0}
   <main id="list"></main>
 
   <footer>
-    <p>打勾、評分與筆記保存在這台裝置上，每個人進度各自一份；評 3 顆星（含）以下的店會直接從小書移除。</p>
+    <p>打勾、評分與筆記保存在這台裝置上，每個人進度各自一份；評 2 顆星（含）以下的店會直接從小書移除，評 3 顆星會保留。</p>
     <details class="more-notes">
       <summary>更多說明</summary>
       <p>這本小書整理自 Instagram 收藏與朋友轉傳的貼文。收藏總數顯示 400 筆，實際取得並掃描 289 筆，其餘 111 筆未能取得檢查；朋友轉傳部分已於 2026-12-23 把全部對話逐一打開確認，是吃的就加進來，當天新增 133 家；同日晚間再排查被包裝的 Maps／FB 連結，補進美濃 3 家（鳳兒越南河粉、美濃肉圓、美津濃海鮮餐廳）與市區 3 家（希ラーメン拉麵、鼎華私廚麻辣火鍋、高雄第一豆漿燒餅堡），全書共 170 家（正餐 152、咖啡甜點 18）。同一家被轉傳多次只留一家；合集貼文裡的高雄店家逐家拆開收錄。</p>
@@ -339,7 +339,7 @@ footer p{margin:.45em 0}
         <li><span class="removed-name">三輪懷舊肉燥飯 建工店</span><span class="removed-tag">已歇業</span><span class="removed-reason">Google 地圖標示已歇業（同篇貼文的文忠店保留）</span></li>
       </ul>
       <div class="removed-rating-box" id="removedBox" hidden>
-        <p class="removed-rating-head">你評 3 顆星以下移除的（<span id="removedCount">0</span> 家）</p>
+        <p class="removed-rating-head">你評 2 顆星（含）以下移除的（<span id="removedCount">0</span> 家）</p>
         <ul class="removed-list" id="removedRatingList"></ul>
         <button class="clear-btn" id="restoreRemoved" type="button">全部加回來</button>
       </div>
@@ -2986,10 +2986,10 @@ function entry(r){
   st.rating = (rv >= 1 && rv <= 5) ? rv : 0;
   return st;
 }
-/* 規則：評 3 顆星（含）以下直接踢除，不再出現在清單、分類計數與進度裡 */
+/* 規則：評 2 顆星（含）以下直接踢除（3 顆星保留），不再出現在清單、分類計數與進度裡 */
 function isKicked(r){
   var rt = entry(r).rating;
-  return rt >= 1 && rt <= 3;
+  return rt >= 1 && rt <= 2;
 }
 function byId(id){
   for(var i=0;i<DATA.length;i++) if(DATA[i].id===id) return DATA[i];
@@ -3082,8 +3082,8 @@ function cardHtml(r){
   var stars = "";
   for(var i=1;i<=5;i++){
     stars += '<button type="button" class="star-btn'+(i<=rating?" filled":"")+'" data-rate="'+esc(r.id)+'" data-stars="'+i+'"'
-      + ' aria-label="給'+esc(r.name)+' '+i+' 顆星'+(i===rating?"，再點一次取消評分":(i<=3?"，評完會從小書移除":""))+'"'
-      + ' title="'+(i===rating?"再點一次取消評分":i+" 顆星"+(i<=3?"（會從小書移除）":""))+'">'+(i<=rating?"★":"☆")+'</button>';
+      + ' aria-label="給'+esc(r.name)+' '+i+' 顆星'+(i===rating?"，再點一次取消評分":(i<=2?"，評完會從小書移除":""))+'"'
+      + ' title="'+(i===rating?"再點一次取消評分":i+" 顆星"+(i<=2?"（會從小書移除）":""))+'">'+(i<=rating?"★":"☆")+'</button>';
   }
   var thumb = THUMBS[r.id];
   var thumbHtml;
@@ -3246,7 +3246,7 @@ function bindCards(){
       st.rating = (prev === n) ? 0 : n;
       saveState();
       render();
-      if(st.rating >= 1 && st.rating <= 3){
+      if(st.rating >= 1 && st.rating <= 2){
         showKickToast(r, prev);
         if(ev.detail === 0) document.getElementById("kickUndo").focus();
       }else if(ev.detail === 0){
@@ -3305,7 +3305,7 @@ function updateProgress(){
   document.getElementById("removedRatingList").innerHTML = kicked.map(function(r){
     return '<li><span class="removed-name">' + esc(r.name) + '</span>' +
       '<span class="removed-tag">評 ' + entry(r).rating + ' 顆星</span>' +
-      '<span class="removed-reason">評 3 顆星（含）以下，自動移除</span></li>';
+      '<span class="removed-reason">評 2 顆星（含）以下，自動移除</span></li>';
   }).join("");
   document.getElementById("progressHint").textContent =
     eaten === 0 ? "還沒開始，先挑一家左營的吧。打勾、評分和筆記會存在這台裝置上。"
