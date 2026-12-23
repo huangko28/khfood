@@ -19,7 +19,6 @@
   --bg:#fbf4e8; --bg2:#f6e8d2; --card:#fffdf8; --ink:#33261a; --muted:#8a7460;
   --line:#ecdcc4; --accent:#c4502b; --accent-soft:#fbe3d6; --gold:#d99a3d;
   --green:#3e7d4e; --green-soft:#e2efdf; --chip:#fff6e9; --cafe:#96477f; --cafe-soft:#f6e3f0; --shadow:0 2px 10px rgba(120,72,20,.10);
-  --loc:#2f80ed; --loc-deep:#1b6ac9;
 }
 @media (prefers-color-scheme: dark){
   :root{
@@ -50,7 +49,7 @@ h1{font-size:1.9rem;margin:.1em 0 .15em;letter-spacing:.04em}
 .progress-num{color:var(--accent);font-weight:700;font-size:1.15rem;white-space:nowrap}
 .bar{height:10px;background:var(--accent-soft);border-radius:99px;overflow:hidden;margin-top:10px}
 .bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--accent));border-radius:99px;transition:width .35s ease}
-.controls{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;margin:0 -4px}
+.controls{padding:4px 0 8px;margin:0 -4px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;padding:2px 4px 10px}
 .tab{
   flex:0 0 auto;border:1px solid var(--line);background:var(--chip);color:var(--ink);
@@ -73,22 +72,8 @@ h1{font-size:1.9rem;margin:.1em 0 .15em;letter-spacing:.04em}
   background:var(--card);color:var(--ink);padding:10px 12px;font-size:.98rem;font-family:inherit;
 }
 .sort-select:focus{outline:2px solid var(--gold);outline-offset:1px}
-.map-box{
-  background:var(--card);border:1px solid var(--line);border-radius:16px;
-  padding:14px 16px;margin:0 0 14px;box-shadow:var(--shadow);
-}
-.map-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.map-head strong{font-size:1.05rem}
-.map-count{color:var(--muted);font-size:.88rem;white-space:nowrap}
-.map-zones{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.zone-chip{
-  border:1px solid var(--line);background:var(--chip);color:var(--ink);
-  border-radius:99px;padding:7px 14px;min-height:40px;font-size:.92rem;cursor:pointer;font-family:inherit;
-}
-.zone-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
-@media (prefers-color-scheme: dark){.zone-chip[aria-pressed="true"]{color:#241611}}
-.map-cats{
-  display:flex;gap:4px;margin:12px 0 2px;padding:4px;
+.cat-filter{
+  display:flex;gap:4px;margin:2px 4px 12px;padding:4px;
   background:var(--chip);border:1px solid var(--line);border-radius:99px;
 }
 .cat-chip{
@@ -101,124 +86,6 @@ h1{font-size:1.9rem;margin:.1em 0 .15em;letter-spacing:.04em}
 .cat-chip[data-cat="咖啡甜點"][aria-pressed="true"]{background:var(--cafe)}
 .cat-chip:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 @media (prefers-color-scheme: dark){.cat-chip[aria-pressed="true"]{color:#241611}}
-.map-frame{position:relative;aspect-ratio:1/1;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#dcebf0}
-@media (prefers-color-scheme: dark){.map-frame{background:#1d2b33}}
-.map-frame svg{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
-.map-frame svg:active{cursor:grabbing}
-.map-zoom{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px}
-.map-zoom button{
-  width:42px;height:42px;border-radius:12px;border:1px solid var(--line);
-  background:var(--card);color:var(--ink);font-size:1.15rem;font-weight:700;cursor:pointer;font-family:inherit;
-  box-shadow:var(--shadow);line-height:1;
-}
-.map-land{fill:#f3e7cf;stroke:#d9c49a;stroke-width:2}
-.map-boundary{fill:none;stroke:#b08954;stroke-width:2.2;stroke-dasharray:6 4;stroke-linejoin:round;opacity:.9}
-.map-water{fill:#a9cbdb}
-.map-hill{fill:#cfe0c2}
-.map-river{fill:none;stroke:#7fb3c8;stroke-width:6;stroke-linecap:round;opacity:.75}
-.map-mrt{fill:none;stroke:#d64541;stroke-width:3.5;stroke-dasharray:7 5;opacity:.55;stroke-linecap:round}
-.map-inset{fill:#f7ecd4;stroke:#b08954;stroke-width:2}
-.map-inset-title{fill:#8a7460;font-weight:700;text-anchor:middle;letter-spacing:.12em}
-.map-district{fill:#8a7460;font-weight:700;text-anchor:middle;letter-spacing:.15em}
-.map-place-label{fill:#5d7d8c;font-size:15px;text-anchor:middle}
-.map-water-label{fill:#6d97a8;font-size:16px;text-anchor:middle;letter-spacing:.3em}
-.pin{cursor:pointer;outline:none}
-.pin-hit{fill:transparent}
-.pin-dot{stroke:#fff;stroke-width:2.5}
-.pin-dot.meal{fill:var(--accent)}
-.pin-dot.cafe{fill:var(--cafe)}
-.pin-done-ring{fill:none;stroke:var(--green);stroke-width:3.5}
-.pin-core{fill:#fff}
-.pin-check{fill:#fff;font-size:11.5px;font-weight:700;text-anchor:middle}
-.pin-approx{fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:4 3.5}
-.pin-sel{fill:none;stroke:var(--gold);stroke-width:3}
-.pin:focus .pin-dot{stroke:var(--gold);stroke-width:3.5}
-@media (prefers-color-scheme: dark){
-  .map-land{fill:#3a3126;stroke:#5a4a36}
-  .map-boundary{stroke:#c9a06a}
-  .map-water{fill:#33505f}
-  .map-hill{fill:#33452e}
-  .map-river{stroke:#4d7d94}
-  .map-inset{fill:#3a3126;stroke:#c9a06a}
-  .map-inset-title{fill:#bda78e}
-  .map-district{fill:#bda78e}
-  .map-place-label{fill:#9db8c4}
-  .map-water-label{fill:#7fa3b3}
-}
-.map-north{
-  position:absolute;right:10px;top:10px;background:var(--card);border:1px solid var(--line);
-  border-radius:10px;padding:3px 9px;font-size:.85rem;font-weight:700;color:var(--muted);box-shadow:var(--shadow);
-}
-.map-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:.88rem;color:var(--muted)}
-.map-legend .dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
-.map-legend .dot.meal{background:var(--accent)}
-.map-legend .dot.cafe{background:var(--cafe)}
-.map-legend .dot.loc{background:var(--loc)}
-.map-locate{
-  position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:7px;
-  min-height:44px;border-radius:99px;border:1px solid var(--line);
-  background:var(--card);color:var(--ink);padding:10px 16px;
-  font-size:.95rem;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:var(--shadow);
-  -webkit-tap-highlight-color:transparent;
-}
-.map-locate svg{width:18px;height:18px;flex:0 0 auto;stroke:var(--loc);fill:none;stroke-width:2;stroke-linecap:round}
-.map-locate.active{background:var(--loc-deep);border-color:var(--loc-deep);color:#fff}
-.map-locate.active svg{stroke:#fff}
-.map-locate.locating{opacity:.75}
-.map-locate:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
-.locate-status{
-  margin-top:10px;font-size:.92rem;color:var(--muted);
-  display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;
-}
-.locate-status[hidden]{display:none}
-.locate-status.error{color:var(--accent)}
-.loc-stop{
-  border:1px solid var(--line);background:var(--chip);color:var(--ink);
-  border-radius:99px;padding:6px 14px;min-height:40px;font-size:.9rem;font-weight:600;cursor:pointer;font-family:inherit;
-}
-.loc-acc{fill:rgba(47,128,237,.15);stroke:rgba(47,128,237,.35);stroke-width:1.5}
-.loc-pulse{
-  fill:none;stroke:var(--loc);stroke-width:2.5;opacity:.7;pointer-events:none;
-  transform-box:fill-box;transform-origin:center;animation:loc-pulse 2s ease-out infinite;
-}
-@keyframes loc-pulse{
-  0%{transform:scale(.55);opacity:.75}
-  70%{transform:scale(1.9);opacity:0}
-  100%{transform:scale(1.9);opacity:0}
-}
-.loc-dot{fill:var(--loc);stroke:#fff;stroke-width:3}
-.loc-core{fill:#fff}
-@media (prefers-reduced-motion: reduce){.loc-pulse{animation:none;opacity:0}}
-.map-legend .dot.done-ring{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:16px;height:16px;background:transparent;border:3px solid var(--green);
-  box-shadow:none;color:var(--green);font-size:10px;font-weight:700;line-height:1;vertical-align:-3px;
-}
-.map-legend .dot.approx{background:transparent;border:2px dashed var(--gold);box-shadow:none}
-.map-legend .bound{display:inline-block;width:22px;border-top:3px dashed #b08954;vertical-align:middle;margin-right:5px}
-@media (prefers-color-scheme: dark){.map-legend .bound{border-top-color:#c9a06a}}
-.map-info{margin-top:10px;font-size:.95rem;min-height:1.4em}
-.map-info .mi-name{font-weight:700;font-size:1.02rem}
-.map-info .mi-meta{color:var(--muted)}
-.map-jump{
-  margin-left:10px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);
-  border-radius:99px;padding:6px 14px;min-height:40px;font-size:.92rem;font-weight:700;cursor:pointer;font-family:inherit;
-}
-.map-gmap{
-  display:inline-flex;align-items:center;gap:5px;margin-left:8px;vertical-align:middle;
-  border:1px solid var(--line);background:var(--chip);color:var(--ink);text-decoration:none;
-  border-radius:99px;padding:6px 14px;min-height:40px;font-size:.92rem;font-weight:600;
-}
-.map-gmap svg{width:15px;height:15px;flex:0 0 auto;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.map-unknown:empty{display:none}
-.map-unknown{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;font-size:.92rem}
-.map-unknown p{margin:0 0 8px;color:var(--muted)}
-.unknown-chips{display:flex;flex-wrap:wrap;gap:8px}
-.unknown-chip{
-  border:1px dashed var(--gold);background:var(--chip);color:var(--ink);
-  border-radius:99px;padding:7px 13px;min-height:40px;font-size:.9rem;cursor:pointer;font-family:inherit;
-}
-.card.flash{outline:3px solid var(--gold);outline-offset:2px}
 h2.district{
   font-size:1.25rem;margin:26px 2px 12px;display:flex;align-items:center;gap:10px;
 }
@@ -340,34 +207,6 @@ footer p{margin:.45em 0}
   flex:0 0 auto;border:1.5px solid var(--gold);background:transparent;color:var(--gold);
   border-radius:99px;padding:7px 16px;min-height:40px;font-size:.95rem;font-weight:700;cursor:pointer;font-family:inherit;
 }
-.map-box{scroll-margin-top:12px}
-.map-box:focus{outline:none}
-.back-to-map{
-  position:fixed;left:50%;transform:translateX(-50%);z-index:15;
-  bottom:calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-  display:inline-flex;align-items:center;gap:6px;
-  border:0;border-radius:99px;padding:12px 18px;min-height:48px;
-  background:var(--accent);color:#fff;font-size:.98rem;font-weight:700;font-family:inherit;
-  box-shadow:0 6px 20px rgba(90,45,15,.32);cursor:pointer;
-  transition:bottom .25s ease;
-  animation:back-to-map-in .25s ease;
-  -webkit-tap-highlight-color:transparent;
-}
-.back-to-map[hidden]{display:none}
-@keyframes back-to-map-in{
-  from{opacity:0;transform:translate(-50%,10px)}
-  to{opacity:1;transform:translateX(-50%)}
-}
-@media (prefers-color-scheme: dark){.back-to-map{color:#241611}}
-.back-to-map:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.back-to-map .arrow{font-size:1.1rem;line-height:1}
-/* 移除提示出現時把按鈕往上讓，避免被提示條蓋住 */
-body:has(.toast:not([hidden])) .back-to-map{
-  bottom:calc(86px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-}
-@media (prefers-reduced-motion: reduce){
-  .back-to-map{transition:none;animation:none}
-}
 @media (min-width:640px){
   .wrap{padding:28px 24px 56px}
   h1{font-size:2.2rem}
@@ -419,51 +258,13 @@ body:has(.toast:not([hidden])) .back-to-map{
     <p class="saved-hint">點卡片上的星星給個人評分，再點同一顆取消；評 3 顆星（含）以下，該店會直接從小書移除。</p>
   </section>
 
-  <section class="map-box" id="mapBox" tabindex="-1" aria-label="店家地圖">
-    <div class="map-head">
-      <strong>店家地圖</strong>
-      <span class="map-count" id="mapCount"></span>
-    </div>
-    <div class="map-cats" id="mapCats" role="group" aria-label="分類切換，地圖與下方清單同步">
+
+  <div class="controls">
+    <div class="cat-filter" id="catFilter" role="group" aria-label="分類篩選">
       <button type="button" class="cat-chip" data-cat="全部" aria-pressed="true">全部 <span class="cat-count" data-cat-count="全部">164</span></button>
       <button type="button" class="cat-chip" data-cat="正餐" aria-pressed="false">正餐 <span class="cat-count" data-cat-count="正餐">146</span></button>
       <button type="button" class="cat-chip" data-cat="咖啡甜點" aria-pressed="false">咖啡甜點 <span class="cat-count" data-cat-count="咖啡甜點">18</span></button>
     </div>
-    <div class="map-zones" id="mapZones" role="group" aria-label="地圖範圍">
-      <button type="button" class="zone-chip" data-zone="all" aria-pressed="true">全部</button>
-      <button type="button" class="zone-chip" data-zone="north" aria-pressed="false">北・楠梓左營仁武</button>
-      <button type="button" class="zone-chip" data-zone="mid" aria-pressed="false">中・鼓山三民</button>
-      <button type="button" class="zone-chip" data-zone="south" aria-pressed="false">南・苓雅前鎮旗津</button>
-      <button type="button" class="zone-chip" data-zone="east" aria-pressed="false">東・鳳山鳥松大寮</button>
-      <button type="button" class="zone-chip" data-zone="far" aria-pressed="false">遠區・彌陀阿蓮美濃</button>
-    </div>
-    <div class="map-frame">
-      <svg id="shopMap" viewBox="0 0 600 600" role="group" aria-label="高雄店家位置示意地圖，虛線為行政區界，可拖曳與縮放，點標記看店名"></svg>
-      <div class="map-north" aria-hidden="true">北 ↑</div>
-      <div class="map-zoom">
-        <button type="button" id="mapZoomIn" aria-label="地圖放大">＋</button>
-        <button type="button" id="mapZoomOut" aria-label="地圖縮小">－</button>
-        <button type="button" id="mapZoomReset" aria-label="地圖回到全部範圍">⌂</button>
-      </div>
-      <button type="button" class="map-locate" id="mapLocate" aria-pressed="false" aria-label="顯示我的即時位置">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg>
-        <span id="mapLocateText">我的位置</span>
-      </button>
-    </div>
-    <div class="locate-status" id="locateStatus" role="status" aria-live="polite" hidden></div>
-    <div class="map-legend">
-      <span><span class="dot meal"></span>正餐</span>
-      <span><span class="dot cafe"></span>咖啡甜點</span>
-      <span><span class="dot loc"></span>我的位置</span>
-      <span><span class="dot done-ring">✓</span>吃過了</span>
-      <span><span class="bound"></span>行政區界</span>
-      <span>可拖曳、雙指縮放；點標記看店名，再點一次跳到卡片</span>
-    </div>
-    <div class="map-info" id="mapInfo" role="status" aria-live="polite">點地圖上的標記，這裡會顯示店名。</div>
-    <div class="map-unknown" id="mapUnknown"></div>
-  </section>
-
-  <div class="controls">
     <nav class="tabs" id="tabs" aria-label="行政區篩選"></nav>
     <div class="tools">
       <input class="search" id="search" type="search" placeholder="搜尋店名…" aria-label="搜尋店名">
@@ -476,6 +277,7 @@ body:has(.toast:not([hidden])) .back-to-map{
         <option value="rating">依評分排序（高到低）</option>
       </select>
     </div>
+  </div>
 
   <main id="list"></main>
 
@@ -487,7 +289,7 @@ body:has(.toast:not([hidden])) .back-to-map{
       <p>縮圖只放食物畫面、不要有人，優先用 Google 地圖照片：164 家中 150 家是 Google 地圖照片（標「Google 地圖照片」，其中 Porto Brezza 海洋微風為建築外觀夕陽照）；11 家在 Google 地圖抓不到合適照片，保留對應 IG 貼文封面裁切（標「合集貼文縮圖」的幾家來自同一篇合集貼文）；和好珈琲店為本店食記照片（標「食記照片」）；2 家為網路食物照片。點縮圖可開原 IG 貼文（無 IG 連結的店點縮圖不會跳轉），164 家全部有照片。</p>
       <p>價格、公休日、營業時間等為 IG 貼文裡的資訊，未即時查證，出發前建議再確認。打勾、評分與筆記保存在開啟連結的這台裝置瀏覽器裡，每個人看到的進度互不影響，換裝置或清除瀏覽資料後會歸零。</p>
       <p>離線小提示：第一次用網路打開後，把這頁「加入主畫面」，之後沒網路時多半也能從主畫面打開這本小書（清單、縮圖、打勾和筆記都在這台裝置上）；若打不開，連上網路重新整理一次就好。</p>
-      <p>地圖是依店家座標投影的簡化示意圖（海岸線與愛河僅供看方位，虛線行政區界依公開行政區邊界資料簡化描繪），164 家都有座標，市場與夜市攤位標在市場／夜市位置。彌陀、阿蓮、美濃三區離市區較遠，放在地圖左側海面的「遠區示意放大」框裡（相對方位示意，非真比例），點上方「遠區・彌陀阿蓮美濃」可放大看。實際位置與路線請以導航為準。分類切換（全部／正餐／咖啡甜點）會同時篩選地圖標記與下方清單：早午餐歸正餐，咖啡廳、甜點、飲料、麵包歸咖啡甜點。點地圖左下的「我的位置」會即時顯示你的藍色定位點並跟隨置中（拖曳或縮放地圖會暫停跟隨，再點一次「我的位置」重新跟隨）；定位只在這台裝置上顯示，不會上傳或儲存，若在 LINE 裡定位失敗，請改用手機預設瀏覽器開啟。</p>
+      <p>分類切換（全部／正餐／咖啡甜點）篩選下方清單：早午餐歸正餐，咖啡廳、甜點、飲料、麵包歸咖啡甜點。想看店家位置與路線，點卡片上的「Google 地圖」按鈕。</p>
     </details>
     <details class="removed-notes">
       <summary>已移除店家（<span id="removedTotal">5</span> 家）</summary>
@@ -514,9 +316,6 @@ body:has(.toast:not([hidden])) .back-to-map{
   <button type="button" id="kickUndo">復原</button>
 </div>
 
-<button type="button" class="back-to-map" id="backToMap" aria-label="往上回到店家地圖" hidden>
-  <span class="arrow" aria-hidden="true">↑</span>回到地圖
-</button>
 
 <script>
 "use strict";
@@ -2831,7 +2630,7 @@ var THUMBS = {
   "r166": {"src": THUMB_IMG.t172, "shared": false, "google": true},
   "r167": {"src": THUMB_IMG.t173, "shared": false, "google": true}
 };
-/* 店家座標（2026-12-23 查證內嵌，以店名對應；precision: address=門牌級、place=店名/市場夜市近似） */
+/* 店家座標資料（2026-12-23 查證內嵌，以店名對應；precision: address=門牌級、place=店名/市場夜市近似）。頁面不顯示地圖，僅保留資料備用。 */
 var COORDS = {
  "APINARA（漢神巨蛋店）": {"lat": 22.67014, "lon": 120.30306, "precision": "address"},
  "謙稻鍋燒 sign in": {"lat": 22.67504, "lon": 120.3115, "precision": "address"},
@@ -3002,7 +2801,7 @@ var DISTRICTS = ["全部", "左營區", "楠梓區", "鼓山區", "三民區", "
 var STORAGE_KEY = "kaohsiung-restaurant-book-v1";
 var state = loadState();
 var currentTab = "全部";
-var currentCategory = "全部"; /* 分類切換：全部／正餐／咖啡甜點，地圖與清單同步篩選 */
+var currentCategory = "全部"; /* 分類篩選：全部／正餐／咖啡甜點 */
 
 /* 分類欄位 category："正餐" | "咖啡甜點"，新增店家務必填。
    歸類規則：早午餐歸正餐；咖啡廳、甜點、飲料、麵包歸咖啡甜點；判斷不了歸正餐。
@@ -3018,7 +2817,7 @@ function inCategory(r){
   return currentCategory === "全部" || categoryOf(r) === currentCategory;
 }
 function updateCategoryChips(){
-  Array.prototype.forEach.call(document.querySelectorAll("#mapCats .cat-chip"), function(btn){
+  Array.prototype.forEach.call(document.querySelectorAll("#catFilter .cat-chip"), function(btn){
     var cat = btn.getAttribute("data-cat");
     btn.setAttribute("aria-pressed", cat === currentCategory ? "true" : "false");
     var n = DATA.filter(function(r){
@@ -3029,10 +2828,9 @@ function updateCategoryChips(){
   });
 }
 function initCategoryChips(){
-  Array.prototype.forEach.call(document.querySelectorAll("#mapCats .cat-chip"), function(btn){
+  Array.prototype.forEach.call(document.querySelectorAll("#catFilter .cat-chip"), function(btn){
     btn.addEventListener("click", function(){
       currentCategory = btn.getAttribute("data-cat");
-      if(mapSelected && byId(mapSelected) && !inCategory(byId(mapSelected))) mapSelected = null;
       render();
     });
   });
@@ -3229,7 +3027,6 @@ function render(){
     : '<p class="empty">找不到符合的店，換個關鍵字或篩選試試 🐾</p>';
   bindCards();
   updateProgress();
-  renderMap();
 }
 
 function bindCards(){
@@ -3341,544 +3138,12 @@ document.getElementById("clearAll").addEventListener("click", function(){
   render();
 });
 
-/* ===== 店家地圖：內嵌 SVG 簡化示意圖，零外部請求（公開連結與 LINE 內建瀏覽器都能看） =====
-   底圖為手繪簡化海岸線/愛河/行政區方位，標記依 COORDS 經緯度投影；重疊標記會微微錯開避免互擋。 */
-var MAP_W = 600, MAP_H = 600; /* 正方形地圖：東西向擴大範圍，南北店家都進得來，比例不拉伸 */
-function projX(lon){ return (lon - 120.230) * 3600; }
-function projY(lat){ return (22.740 - lat) * 3900; }
-function pts(list){ return list.map(function(p){ return projX(p[0]).toFixed(1) + "," + projY(p[1]).toFixed(1); }).join(" "); }
-var MAP_LAND = [[120.262,22.745],[120.268,22.72],[120.272,22.70],[120.278,22.685],[120.272,22.67],[120.266,22.652],[120.262,22.638],[120.270,22.626],[120.278,22.617],[120.290,22.610],[120.294,22.600],[120.302,22.590],[120.310,22.580],[120.400,22.580],[120.400,22.745]];
-var MAP_CIJIN = [[120.258,22.628],[120.266,22.622],[120.270,22.605],[120.272,22.588],[120.268,22.574],[120.258,22.577],[120.252,22.595],[120.253,22.615]];
-var MAP_RIVER = [[120.294,22.688],[120.291,22.668],[120.289,22.648],[120.288,22.632],[120.284,22.620]];
-var MAP_MRT = [[120.309,22.688],[120.303,22.670],[120.302,22.656],[120.302,22.640],[120.302,22.631],[120.300,22.618],[120.303,22.600],[120.307,22.590]];
-/* 行政區界：公開行政區邊界資料簡化後的各區外框（經緯度），畫成虛線把每個區劃開 */
-var MAP_DISTRICTS = [["梓官",[[[120.266,22.7299],[120.2635,22.7279],[120.2563,22.7185],[120.2549,22.7196],[120.2528,22.7241],[120.2498,22.7242],[120.2494,22.7261],[120.2503,22.7269],[120.2432,22.7439],[120.2446,22.746],[120.2716,22.746],[120.2693,22.7407],[120.2677,22.7419],[120.2646,22.741],[120.2663,22.7386],[120.263,22.7356],[120.2657,22.7342],[120.2665,22.731],[120.266,22.7299]]]],["橋頭",[[[120.3245,22.746],[120.3231,22.7444],[120.3258,22.7417],[120.323,22.7396],[120.3257,22.7359],[120.3247,22.7362],[120.3223,22.7339],[120.3222,22.7346],[120.3173,22.7354],[120.316,22.7369],[120.3126,22.7355],[120.3082,22.7362],[120.3112,22.7318],[120.3113,22.7307],[120.3102,22.7298],[120.3053,22.7293],[120.3038,22.7304],[120.3016,22.7291],[120.3001,22.7297],[120.2992,22.7321],[120.2965,22.7284],[120.2952,22.7294],[120.2959,22.7306],[120.295,22.7328],[120.2923,22.7353],[120.2928,22.7363],[120.2913,22.7372],[120.2898,22.7367],[120.2857,22.7377],[120.285,22.7358],[120.2776,22.7379],[120.2762,22.7338],[120.2749,22.7336],[120.2752,22.7317],[120.2709,22.7305],[120.2694,22.7317],[120.267,22.7297],[120.266,22.7299],[120.2665,22.731],[120.2657,22.7342],[120.263,22.7356],[120.2663,22.7386],[120.2646,22.741],[120.2677,22.7419],[120.2693,22.7407],[120.2716,22.746],[120.3245,22.746]]]],["楠梓",[[[120.3357,22.746],[120.3407,22.7438],[120.3372,22.7401],[120.3375,22.7389],[120.3402,22.7384],[120.3386,22.7337],[120.3404,22.7302],[120.3355,22.7276],[120.3341,22.7239],[120.3376,22.7212],[120.3345,22.7225],[120.332,22.7215],[120.3331,22.72],[120.3301,22.7181],[120.3287,22.7193],[120.3243,22.7177],[120.3258,22.7168],[120.3295,22.7111],[120.3289,22.7093],[120.3264,22.7098],[120.3258,22.7084],[120.3296,22.7046],[120.3286,22.704],[120.3235,22.7056],[120.321,22.7014],[120.3149,22.6959],[120.3119,22.6994],[120.3081,22.6952],[120.3026,22.699],[120.3025,22.7008],[120.2977,22.7007],[120.2963,22.7041],[120.2948,22.7053],[120.2999,22.707],[120.2999,22.7078],[120.2968,22.7095],[120.2928,22.7065],[120.2925,22.7052],[120.2713,22.7049],[120.2688,22.7055],[120.2684,22.7069],[120.2676,22.7067],[120.2678,22.7052],[120.2664,22.7062],[120.2657,22.7036],[120.2633,22.7005],[120.2634,22.6967],[120.2581,22.6936],[120.2581,22.6956],[120.261,22.6963],[120.2622,22.6982],[120.2568,22.7124],[120.2571,22.7143],[120.2558,22.7141],[120.2568,22.7149],[120.2563,22.7185],[120.2635,22.7279],[120.266,22.7299],[120.267,22.7297],[120.2694,22.7317],[120.2709,22.7305],[120.2752,22.7317],[120.2749,22.7336],[120.2762,22.7338],[120.2776,22.7379],[120.285,22.7358],[120.2857,22.7377],[120.2898,22.7367],[120.2913,22.7372],[120.2928,22.7363],[120.2923,22.7353],[120.295,22.7328],[120.2959,22.7306],[120.2952,22.7294],[120.2965,22.7284],[120.2992,22.7321],[120.3001,22.7297],[120.3016,22.7291],[120.3038,22.7304],[120.3053,22.7293],[120.3102,22.7298],[120.3113,22.7307],[120.3112,22.7318],[120.3082,22.7362],[120.3126,22.7355],[120.316,22.7369],[120.3173,22.7354],[120.3222,22.7346],[120.3223,22.7339],[120.3247,22.7362],[120.3257,22.7359],[120.323,22.7396],[120.3258,22.7417],[120.3231,22.7444],[120.3245,22.746],[120.3357,22.746]]]],["大社",[[[120.3376,22.7212],[120.3341,22.7239],[120.3355,22.7276],[120.3404,22.7302],[120.3386,22.7337],[120.3402,22.7384],[120.3375,22.7389],[120.3372,22.7401],[120.3407,22.7438],[120.3357,22.746],[120.396,22.746],[120.396,22.735],[120.3928,22.7358],[120.3934,22.738],[120.3924,22.74],[120.3912,22.7402],[120.3909,22.7418],[120.3884,22.7419],[120.387,22.74],[120.3858,22.7398],[120.3855,22.7379],[120.3808,22.736],[120.3778,22.7318],[120.3781,22.7282],[120.3765,22.7285],[120.375,22.7269],[120.3728,22.7263],[120.3737,22.7214],[120.372,22.7171],[120.3723,22.7154],[120.3696,22.7142],[120.37,22.713],[120.3682,22.7114],[120.3667,22.7114],[120.3659,22.7098],[120.3642,22.7094],[120.3602,22.7145],[120.3578,22.7158],[120.3512,22.7178],[120.3494,22.7156],[120.349,22.7165],[120.3465,22.7159],[120.346,22.7172],[120.3414,22.7164],[120.339,22.7176],[120.3376,22.7212]]]],["仁武",[[[120.3149,22.6959],[120.321,22.7014],[120.3235,22.7056],[120.3286,22.704],[120.3296,22.7046],[120.3258,22.7084],[120.3264,22.7098],[120.3289,22.7093],[120.3295,22.7111],[120.3258,22.7168],[120.3243,22.7177],[120.3287,22.7193],[120.3301,22.7181],[120.3331,22.72],[120.332,22.7215],[120.3345,22.7225],[120.3381,22.7212],[120.339,22.7176],[120.3414,22.7164],[120.346,22.7172],[120.3465,22.7159],[120.349,22.7165],[120.3494,22.7156],[120.3512,22.7178],[120.3578,22.7158],[120.3602,22.7145],[120.3642,22.7094],[120.3659,22.7098],[120.3667,22.7114],[120.3682,22.7114],[120.37,22.713],[120.3696,22.7142],[120.3723,22.7154],[120.372,22.7171],[120.3737,22.7214],[120.3728,22.7263],[120.375,22.7269],[120.3765,22.7285],[120.3781,22.7282],[120.3778,22.7318],[120.3808,22.736],[120.3855,22.7379],[120.3858,22.7398],[120.387,22.74],[120.3884,22.7419],[120.3909,22.7418],[120.3912,22.7402],[120.3924,22.74],[120.3934,22.738],[120.3928,22.7358],[120.396,22.735],[120.396,22.7063],[120.3935,22.7031],[120.396,22.7025],[120.396,22.6988],[120.3925,22.6947],[120.3897,22.6966],[120.3812,22.6892],[120.3793,22.689],[120.3794,22.6863],[120.3748,22.6839],[120.3701,22.677],[120.3672,22.676],[120.3654,22.6717],[120.3628,22.6697],[120.3602,22.6689],[120.3598,22.6696],[120.3572,22.6693],[120.3545,22.6731],[120.353,22.673],[120.3485,22.6701],[120.346,22.6703],[120.341,22.673],[120.3395,22.6721],[120.3377,22.6735],[120.328,22.6716],[120.327,22.6723],[120.3268,22.6739],[120.3303,22.6759],[120.3266,22.6749],[120.3263,22.6755],[120.3279,22.676],[120.3264,22.6804],[120.3234,22.6803],[120.3221,22.6816],[120.3247,22.6852],[120.3237,22.6851],[120.3212,22.6902],[120.3204,22.6899],[120.3162,22.6935],[120.3168,22.6942],[120.3149,22.6959]]]],["左營",[[[120.2581,22.6936],[120.2634,22.6967],[120.2633,22.7005],[120.2657,22.7036],[120.2664,22.7062],[120.2678,22.7052],[120.2676,22.7067],[120.2684,22.7069],[120.2688,22.7055],[120.2713,22.7049],[120.2925,22.7052],[120.2928,22.7065],[120.2968,22.7095],[120.2999,22.7078],[120.2999,22.707],[120.2948,22.7053],[120.2963,22.7041],[120.2977,22.7007],[120.3025,22.7008],[120.3026,22.699],[120.3081,22.6952],[120.3119,22.6994],[120.3168,22.6942],[120.3162,22.6935],[120.3204,22.6899],[120.3212,22.6902],[120.3237,22.6851],[120.3247,22.6852],[120.3221,22.6816],[120.3234,22.6803],[120.3264,22.6804],[120.3266,22.6798],[120.3252,22.6797],[120.324,22.6774],[120.3204,22.6745],[120.3194,22.6716],[120.3176,22.6696],[120.3152,22.6694],[120.3111,22.6624],[120.3122,22.6559],[120.3088,22.6547],[120.3088,22.6566],[120.3068,22.657],[120.3032,22.6562],[120.3033,22.6658],[120.2999,22.6658],[120.2979,22.6671],[120.2929,22.6726],[120.2886,22.6677],[120.2867,22.669],[120.2866,22.6705],[120.2817,22.6715],[120.2776,22.6742],[120.274,22.6741],[120.2637,22.6715],[120.2602,22.6682],[120.2586,22.6674],[120.2576,22.668],[120.2575,22.6689],[120.2593,22.669],[120.2636,22.6732],[120.2645,22.6752],[120.2644,22.6808],[120.2631,22.684],[120.2628,22.689],[120.2581,22.6893],[120.2581,22.6936]]]],["鼓山",[[[120.2852,22.6347],[120.2834,22.6333],[120.2771,22.6232],[120.2792,22.6209],[120.2788,22.6203],[120.2902,22.615],[120.2888,22.611],[120.2813,22.6144],[120.2776,22.6111],[120.271,22.615],[120.2565,22.6196],[120.2567,22.6209],[120.2633,22.6241],[120.2635,22.6262],[120.2593,22.6339],[120.2561,22.6363],[120.2499,22.6507],[120.2512,22.6619],[120.2564,22.6686],[120.2575,22.6689],[120.2586,22.6674],[120.2637,22.6715],[120.274,22.6741],[120.2776,22.6742],[120.2817,22.6715],[120.2866,22.6705],[120.2867,22.669],[120.2886,22.6677],[120.2929,22.6726],[120.2979,22.6671],[120.2999,22.6658],[120.3033,22.6658],[120.3032,22.6562],[120.3068,22.657],[120.3088,22.6566],[120.3088,22.6547],[120.3063,22.6533],[120.3022,22.653],[120.2993,22.6514],[120.2956,22.6521],[120.293,22.6498],[120.2868,22.6501],[120.2828,22.6465],[120.2817,22.6433],[120.2845,22.6386],[120.2852,22.6347]]]],["三民",[[[120.286,22.6318],[120.2845,22.6386],[120.2817,22.6433],[120.2828,22.6465],[120.2868,22.6501],[120.293,22.6498],[120.2956,22.6521],[120.2993,22.6514],[120.3022,22.653],[120.3063,22.6533],[120.3081,22.6546],[120.3114,22.6551],[120.3122,22.6559],[120.3111,22.6624],[120.3117,22.6636],[120.3152,22.6694],[120.3176,22.6696],[120.3194,22.6716],[120.3204,22.6745],[120.324,22.6774],[120.3252,22.6797],[120.3266,22.6798],[120.3279,22.676],[120.3263,22.6755],[120.3266,22.6749],[120.3303,22.6759],[120.3268,22.6739],[120.327,22.6723],[120.328,22.6716],[120.3377,22.6735],[120.3395,22.6721],[120.3395,22.671],[120.3333,22.6654],[120.3366,22.66],[120.3307,22.6601],[120.3374,22.6531],[120.337,22.6525],[120.3455,22.6462],[120.3464,22.6472],[120.3485,22.6466],[120.3459,22.6417],[120.3502,22.6388],[120.345,22.6368],[120.3447,22.6338],[120.3172,22.6384],[120.3191,22.6366],[120.3208,22.6323],[120.3198,22.6319],[120.3138,22.6366],[120.2995,22.6369],[120.286,22.6318]]]],["鳥松",[[[120.3778,22.6377],[120.3751,22.6437],[120.3759,22.6444],[120.3746,22.6475],[120.3721,22.6466],[120.371,22.6487],[120.3686,22.648],[120.3691,22.6466],[120.3653,22.6453],[120.3649,22.6442],[120.3591,22.6475],[120.3584,22.647],[120.359,22.646],[120.3581,22.642],[120.3527,22.6474],[120.3513,22.6466],[120.3501,22.6478],[120.3479,22.6477],[120.3455,22.6462],[120.337,22.6525],[120.3374,22.6531],[120.3307,22.6601],[120.3366,22.66],[120.3333,22.6654],[120.341,22.673],[120.346,22.6703],[120.3485,22.6701],[120.353,22.673],[120.3545,22.6731],[120.3572,22.6693],[120.3598,22.6696],[120.3602,22.6689],[120.3628,22.6697],[120.3654,22.6717],[120.3672,22.676],[120.3701,22.677],[120.3748,22.6839],[120.3794,22.6863],[120.3793,22.689],[120.3812,22.6892],[120.3902,22.6965],[120.3925,22.6947],[120.3934,22.692],[120.3899,22.6872],[120.3898,22.6854],[120.3917,22.6849],[120.3922,22.6838],[120.3937,22.6839],[120.3944,22.6825],[120.396,22.6819],[120.396,22.6446],[120.3924,22.6432],[120.3901,22.6436],[120.3853,22.6415],[120.3845,22.642],[120.3778,22.6377]]]],["大樹",[[[120.396,22.6776],[120.396,22.6819],[120.3944,22.6825],[120.3937,22.6839],[120.3922,22.6838],[120.3917,22.6849],[120.3898,22.6854],[120.3899,22.6872],[120.3934,22.692],[120.3925,22.6947],[120.396,22.6988],[120.396,22.7025],[120.3935,22.7031],[120.396,22.7063],[120.396,22.6776]]]],["鹽埕",[[[120.286,22.6318],[120.2899,22.6232],[120.2902,22.615],[120.2788,22.6203],[120.2792,22.6209],[120.2771,22.6232],[120.2834,22.6333],[120.2852,22.6347],[120.286,22.6318]]]],["前金",[[[120.2903,22.6206],[120.2886,22.6266],[120.286,22.6318],[120.2971,22.6361],[120.3,22.6287],[120.2976,22.6278],[120.2981,22.6263],[120.3015,22.6274],[120.301,22.6232],[120.3022,22.6199],[120.2962,22.618],[120.295,22.621],[120.2903,22.6206]]]],["新興",[[[120.3167,22.6343],[120.3179,22.6303],[120.3133,22.6306],[120.3142,22.6275],[120.3109,22.6264],[120.3121,22.6232],[120.3022,22.6199],[120.301,22.6232],[120.3015,22.6274],[120.2981,22.6263],[120.2976,22.6278],[120.3,22.6287],[120.2971,22.6361],[120.2995,22.6369],[120.3138,22.6366],[120.3167,22.6343]]]],["苓雅",[[[120.2902,22.615],[120.2903,22.6206],[120.295,22.621],[120.2962,22.618],[120.3121,22.6232],[120.3109,22.6264],[120.3142,22.6275],[120.3133,22.6306],[120.3179,22.6303],[120.3167,22.6343],[120.3198,22.6319],[120.3208,22.6323],[120.3191,22.6366],[120.3172,22.6384],[120.3452,22.6332],[120.3435,22.6331],[120.3431,22.6309],[120.3419,22.6309],[120.3417,22.6299],[120.3393,22.6295],[120.3443,22.628],[120.344,22.6273],[120.3455,22.6266],[120.3448,22.625],[120.34,22.6242],[120.3382,22.6206],[120.3407,22.6191],[120.3395,22.6177],[120.3349,22.6161],[120.3345,22.6185],[120.3279,22.6177],[120.328,22.6166],[120.3268,22.6166],[120.3274,22.6142],[120.3267,22.6117],[120.3251,22.6119],[120.3252,22.615],[120.3237,22.6145],[120.3226,22.6156],[120.3182,22.6154],[120.3177,22.6183],[120.3052,22.6141],[120.3051,22.6125],[120.2966,22.6095],[120.2959,22.6077],[120.2888,22.611],[120.2902,22.615]]]],["鳳山",[[[120.3359,22.59],[120.3352,22.5906],[120.3346,22.59],[120.3223,22.59],[120.3205,22.5911],[120.3223,22.592],[120.3229,22.5964],[120.3298,22.601],[120.3304,22.6003],[120.3391,22.6063],[120.3379,22.6068],[120.3374,22.6102],[120.3328,22.61],[120.3326,22.6127],[120.327,22.6124],[120.3268,22.6166],[120.328,22.6166],[120.3279,22.6177],[120.3345,22.6185],[120.3349,22.6161],[120.3372,22.6163],[120.3407,22.6191],[120.3382,22.6206],[120.34,22.6242],[120.3448,22.625],[120.3455,22.6266],[120.344,22.6273],[120.3443,22.628],[120.3393,22.6295],[120.3417,22.6299],[120.3419,22.6309],[120.3431,22.6309],[120.3435,22.6331],[120.3452,22.6332],[120.345,22.6368],[120.3502,22.6388],[120.3459,22.6417],[120.3485,22.6466],[120.3472,22.6473],[120.3501,22.6478],[120.3513,22.6466],[120.3527,22.6474],[120.3581,22.642],[120.359,22.646],[120.3584,22.647],[120.3591,22.6475],[120.3649,22.6442],[120.3653,22.6453],[120.3691,22.6466],[120.3686,22.648],[120.371,22.6487],[120.3721,22.6466],[120.3746,22.6475],[120.3759,22.6444],[120.3751,22.6437],[120.3808,22.6317],[120.3839,22.6287],[120.3861,22.6295],[120.3876,22.6265],[120.3813,22.6238],[120.3807,22.6228],[120.3784,22.6227],[120.3797,22.6172],[120.3773,22.6081],[120.375,22.6063],[120.3737,22.6067],[120.3712,22.6024],[120.3716,22.598],[120.3684,22.5938],[120.3702,22.591],[120.3697,22.59],[120.3359,22.59]]]],["大寮",[[[120.396,22.59],[120.3697,22.59],[120.3702,22.591],[120.3684,22.5938],[120.3716,22.598],[120.3712,22.6024],[120.3728,22.6058],[120.3737,22.6067],[120.375,22.6063],[120.3773,22.6081],[120.3797,22.6172],[120.3784,22.6227],[120.3807,22.6228],[120.3813,22.6238],[120.3876,22.6265],[120.3861,22.6295],[120.3839,22.6287],[120.382,22.6299],[120.3786,22.636],[120.3782,22.6386],[120.3813,22.6393],[120.3845,22.642],[120.3853,22.6415],[120.3901,22.6436],[120.3924,22.6432],[120.3958,22.6446],[120.396,22.59]]]],["前鎮",[[[120.2921,22.59],[120.2814,22.6074],[120.2776,22.6111],[120.2813,22.6144],[120.2959,22.6077],[120.2966,22.6095],[120.3051,22.6125],[120.3052,22.6141],[120.3177,22.6183],[120.3182,22.6154],[120.3226,22.6156],[120.3237,22.6145],[120.3252,22.615],[120.3251,22.6119],[120.3326,22.6127],[120.3328,22.61],[120.3374,22.6102],[120.3379,22.6068],[120.3391,22.6063],[120.3304,22.6003],[120.3298,22.601],[120.3229,22.5964],[120.3223,22.592],[120.3205,22.5911],[120.3223,22.59],[120.3346,22.59],[120.3352,22.5906],[120.3359,22.59],[120.2921,22.59]]]],["旗津",[[[120.2736,22.59],[120.2668,22.6],[120.2638,22.6019],[120.263,22.6014],[120.2637,22.6051],[120.266,22.6088],[120.2656,22.6107],[120.2642,22.6114],[120.2632,22.6104],[120.2633,22.6129],[120.2561,22.6177],[120.2565,22.6196],[120.271,22.615],[120.2776,22.6111],[120.2814,22.6074],[120.2921,22.59],[120.2736,22.59]]]]];
-var MAP_LABELS = [
-  ["橋頭",120.305,22.736,16],["楠梓",120.318,22.724,20],
-  ["大社",120.362,22.732,16],["左營",120.285,22.698,20],["仁武",120.355,22.705,18],
-  ["鼓山",120.275,22.658,19],["三民",120.326,22.668,19],["鳥松",120.362,22.665,18],
-  ["鹽埕",120.284,22.630,16],["前金",120.293,22.623,15],["新興",120.306,22.6355,16],
-  ["苓雅",120.336,22.622,19],["鳳山",120.358,22.620,19],["前鎮",120.328,22.601,19],
-  ["大寮",120.382,22.605,16],["旗津",120.265,22.604,16]
-];
-var MAP_ZONES = {
-  all:   {x:0,   y:0,   w:600},
-  north: {x:55,  y:0,   w:345},
-  mid:   {x:55,  y:140, w:345},
-  south: {x:55,  y:255, w:345},
-  east:  {x:250, y:175, w:350},
-  far:   {x:0,   y:0,   w:385}
-};
-var mapVB = {x:0, y:0, w:600};
-var mapSelected = null; /* 目前點選的店 id */
-var pinPos = null;      /* 錯開重疊後的標記位置（以店 id 為鍵），只算一次保持穩定 */
-
-function pointInRing(lon, lat, ring){
-  var inside = false;
-  for(var i=0, j=ring.length-1; i<ring.length; j=i++){
-    var xi=ring[i][0], yi=ring[i][1], xj=ring[j][0], yj=ring[j][1];
-    if((yi>lat) !== (yj>lat) && lon < (xj-xi)*(lat-yi)/(yj-yi)+xi) inside = !inside;
-  }
-  return inside;
-}
-function pinDistrictRing(district){
-  for(var i=0;i<MAP_DISTRICTS.length;i++){
-    if(district.indexOf(MAP_DISTRICTS[i][0]) === 0) return MAP_DISTRICTS[i][1][0];
-  }
-  return null;
-}
-function pinInOwnDistrict(it, x, y){
-  if(!it.ring) return true;
-  return pointInRing(x/3600 + 120.230, 22.740 - y/3900, it.ring);
-}
-
-var FAR_PIN = {"彌陀區":[56,118,2], "阿蓮區":[56,222,0], "美濃區":[56,326,0]};
-function computePinPos(){
-  var items = [];
-  var farSeen = {};
-  DATA.forEach(function(r){
-    var c = COORDS[r.name];
-    if(c){
-      /* 彌陀、阿蓮、美濃離市區太遠，真比例放進來市區店會擠成一團：
-         標記放左側海面「遠區示意放大」框（相對方位示意），真實座標仍存 COORDS 供 Google 地圖連結 */
-      var far = FAR_PIN[r.district];
-      var px = far ? far[0] : projX(c.lon);
-      var py = far ? far[1] : projY(c.lat);
-      if(far && far[2]){ /* 同區多家左右錯開 */
-        var idx = farSeen[r.district] = (farSeen[r.district] || 0) + 1;
-        px += (idx - 1.5) * 34;
-      }
-      items.push({id:r.id, x:px, y:py, ox:px, oy:py, ring:far ? null : pinDistrictRing(r.district)});
-    }
-  });
-  for(var iter=0; iter<160; iter++){
-    var moved = false;
-    for(var i=0;i<items.length;i++) for(var j=i+1;j<items.length;j++){
-      var a=items[i], b=items[j];
-      var dx=b.x-a.x, dy=b.y-a.y, d=Math.sqrt(dx*dx+dy*dy), min=21;
-      if(d < min){
-        if(d < 0.01){ dx = (j-i); dy = 1; d = Math.sqrt(dx*dx+dy*dy); }
-        var push=(min-d)/2, ux=dx/d, uy=dy/d;
-        /* 錯開時不跨出自己那一區，免得標記看起來落在隔壁區 */
-        [[a,-1],[b,1]].forEach(function(pair){
-          var it=pair[0], sgn=pair[1];
-          var nx=it.x+sgn*ux*push, ny=it.y+sgn*uy*push;
-          var odx=nx-it.ox, ody=ny-it.oy;
-          if(odx*odx+ody*ody > 48*48) return; /* 錯開幅度上限，標記不偏離實際位置太遠 */
-          /* 先盡量不跨出自己那一區；164 家太密，後段迭代放寬區界，優先確保每顆標記都點得到 */
-          if(iter < 96 && !pinInOwnDistrict(it,nx,ny)){
-            nx=it.x+sgn*ux*push/2; ny=it.y+sgn*uy*push/2;
-            if(!pinInOwnDistrict(it,nx,ny)) return;
-          }
-          it.x=nx; it.y=ny; moved=true;
-        });
-      }
-    }
-    if(!moved) break;
-  }
-  pinPos = {};
-  items.forEach(function(it){
-    /* 錯開幅度上限，避免標記偏離實際位置太遠 */
-    var dx=it.x-it.ox, dy=it.y-it.oy, d=Math.sqrt(dx*dx+dy*dy), cap=48;
-    if(d>cap){ it.x=it.ox+dx/d*cap; it.y=it.oy+dy/d*cap; }
-    pinPos[it.id]={x:it.x, y:it.y};
-  });
-}
-
-function mapBasemap(){
-  var s = "";
-  s += '<defs><clipPath id="mapLandClip">'
-     + '<polygon points="'+pts(MAP_LAND)+'"/><polygon points="'+pts(MAP_CIJIN)+'"/>'
-     + '</clipPath></defs>';
-  s += '<polygon class="map-land" points="'+pts(MAP_LAND)+'"/>';
-  s += '<polygon class="map-land" points="'+pts(MAP_CIJIN)+'"/>';
-  /* 行政區界虛線：裁切在陸地上，海面與港區不畫線 */
-  s += '<g clip-path="url(#mapLandClip)">';
-  MAP_DISTRICTS.forEach(function(D){
-    D[1].forEach(function(ring){
-      s += '<polygon class="map-boundary" points="'+pts(ring)+'"/>';
-    });
-  });
-  s += '</g>';
-  s += '<ellipse class="map-hill" cx="'+projX(120.268).toFixed(1)+'" cy="'+projY(22.648).toFixed(1)+'" rx="22" ry="38"/>';
-  s += '<ellipse class="map-water" cx="'+projX(120.297).toFixed(1)+'" cy="'+projY(22.687).toFixed(1)+'" rx="34" ry="15"/>';
-  s += '<polyline class="map-river" points="'+pts(MAP_RIVER)+'"/>';
-  s += '<polyline class="map-mrt" points="'+pts(MAP_MRT)+'"/>';
-  s += '<text class="map-water-label" x="'+projX(120.246).toFixed(1)+'" y="'+projY(22.618).toFixed(1)+'">台灣海峽</text>';
-  s += '<text class="map-water-label" x="'+projX(120.283).toFixed(1)+'" y="'+projY(22.604).toFixed(1)+'">高雄港</text>';
-  s += '<text class="map-place-label" x="'+projX(120.301).toFixed(1)+'" y="'+projY(22.6815).toFixed(1)+'">蓮池潭</text>';
-  s += '<text class="map-place-label" x="'+projX(120.268).toFixed(1)+'" y="'+(projY(22.648)+4).toFixed(1)+'">壽山</text>';
-  MAP_LABELS.forEach(function(L){
-    s += '<text class="map-district" font-size="'+L[3]+'" x="'+projX(L[1]).toFixed(1)+'" y="'+projY(L[2]).toFixed(1)+'">'+L[0]+'</text>';
-  });
-  /* 遠區示意放大框（左側海面）：彌陀在西北、阿蓮在北、美濃在東北，相對方位示意、非真比例，
-     標記位置見 FAR_PIN；框內虛線為各區範圍示意 */
-  s += '<rect class="map-inset" x="5" y="6" width="102" height="372" rx="12"/>';
-  s += '<text class="map-inset-title" font-size="13" x="56" y="30">遠區示意放大</text>';
-  s += '<polygon class="map-boundary" points="24,58 52,48 84,56 92,86 80,122 48,132 22,116 16,84"/>';
-  s += '<text class="map-inset-title" font-size="15" x="56" y="72">彌陀區</text>';
-  s += '<polygon class="map-boundary" points="26,164 56,154 86,164 92,196 78,230 44,236 20,214 18,184"/>';
-  s += '<text class="map-inset-title" font-size="15" x="56" y="178">阿蓮區</text>';
-  s += '<polygon class="map-boundary" points="26,268 58,258 88,270 92,304 76,338 42,342 20,318 18,288"/>';
-  s += '<text class="map-inset-title" font-size="15" x="56" y="282">美濃區</text>';
-  s += '<text class="map-place-label" font-size="11" x="56" y="366">非真比例</text>';
-  return s;
-}
-
-function applyMapVB(){
-  mapVB.w = Math.max(140, Math.min(MAP_W, mapVB.w));
-  mapVB.x = Math.max(-40, Math.min(MAP_W - mapVB.w + 40, mapVB.x));
-  mapVB.y = Math.max(-40, Math.min(MAP_H - mapVB.w + 40, mapVB.y));
-  document.getElementById("shopMap").setAttribute("viewBox",
-    mapVB.x.toFixed(1)+" "+mapVB.y.toFixed(1)+" "+mapVB.w.toFixed(1)+" "+mapVB.w.toFixed(1));
-}
-
-/* ===== 即時定位：點「我的位置」才請求，watchPosition 即時更新藍點 =====
-   位置只在這台裝置的地圖上顯示，不上傳、不儲存（不寫入 localStorage）。 */
-var locWatchId = null;   /* watchPosition 的 id，null = 未定位 */
-var locFollow = false;   /* 是否跟隨置中（拖曳/縮放地圖會暫停） */
-var locHasFix = false;   /* 是否已拿到至少一次位置 */
-var myPos = null;        /* {x,y,accR,inside,inset} 投影後的位置 */
-var locStatusKey = "";   /* 避免每次更新都重建狀態列 */
-
-/* 遠區三區的概略經緯度範圍與示意框位置（與 FAR_PIN 的框一致） */
-var FAR_LOC = [
-  {name:"彌陀區", lon:[120.19,120.28], lat:[22.76,22.84], box:[16,48,92,132]},
-  {name:"阿蓮區", lon:[120.29,120.37], lat:[22.83,22.91], box:[18,154,92,236]},
-  {name:"美濃區", lon:[120.50,120.63], lat:[22.84,22.96], box:[18,258,92,342]}
-];
-function locPoint(lat, lon, accuracy){
-  for(var i=0;i<FAR_LOC.length;i++){
-    var f = FAR_LOC[i];
-    if(lon>=f.lon[0] && lon<=f.lon[1] && lat>=f.lat[0] && lat<=f.lat[1]){
-      return {
-        x: f.box[0] + (lon-f.lon[0])/(f.lon[1]-f.lon[0])*(f.box[2]-f.box[0]),
-        y: f.box[3] - (lat-f.lat[0])/(f.lat[1]-f.lat[0])*(f.box[3]-f.box[1]),
-        accR: 18, inside:true, inset:f.name
-      };
-    }
-  }
-  var x = projX(lon), y = projY(lat);
-  /* 精度圈：1 公尺約 0.035 個地圖單位（projX 每經度 3600 單位≈102 公里） */
-  var accR = Math.max(14, Math.min(130, (accuracy||0)*0.035));
-  return {x:x, y:y, accR:accR, inside:(x>=-30 && x<=630 && y>=-30 && y<=630), inset:null};
-}
-function myLocSvg(){
-  if(!myPos || !myPos.inside) return "";
-  return '<g id="myLoc" pointer-events="none" aria-hidden="true">'
-    + '<circle class="loc-acc" cx="'+myPos.x.toFixed(1)+'" cy="'+myPos.y.toFixed(1)+'" r="'+myPos.accR.toFixed(1)+'"/>'
-    + '<circle class="loc-pulse" cx="'+myPos.x.toFixed(1)+'" cy="'+myPos.y.toFixed(1)+'" r="11"/>'
-    + '<circle class="loc-dot" cx="'+myPos.x.toFixed(1)+'" cy="'+myPos.y.toFixed(1)+'" r="9.5"/>'
-    + '<circle class="loc-core" cx="'+myPos.x.toFixed(1)+'" cy="'+myPos.y.toFixed(1)+'" r="3.4"/>'
-    + '</g>';
-}
-/* 位置更新時只挪藍點，不重畫整張地圖；藍點不在 DOM 上（剛進/出範圍）才重畫 */
-function drawMyLocation(){
-  var g = document.getElementById("myLoc");
-  if(myPos && myPos.inside){
-    if(!g){ renderMap(); return; }
-    Array.prototype.forEach.call(g.querySelectorAll("circle"), function(c){
-      c.setAttribute("cx", myPos.x.toFixed(1));
-      c.setAttribute("cy", myPos.y.toFixed(1));
-    });
-    g.querySelector(".loc-acc").setAttribute("r", myPos.accR.toFixed(1));
-  }else if(g){
-    g.parentNode.removeChild(g);
-  }
-}
-function centerOnMe(zoomIn){
-  if(!myPos || !myPos.inside) return;
-  if(zoomIn) mapVB.w = Math.min(mapVB.w, myPos.inset ? 385 : 300);
-  mapVB.x = myPos.x - mapVB.w/2;
-  mapVB.y = myPos.y - mapVB.w/2;
-  applyMapVB();
-}
-function refreshLocBtn(){
-  var btn = document.getElementById("mapLocate");
-  var txt = document.getElementById("mapLocateText");
-  if(!btn || !txt) return;
-  var active = locWatchId !== null;
-  btn.classList.toggle("active", active && locFollow && locHasFix);
-  btn.classList.toggle("locating", active && !locHasFix);
-  btn.setAttribute("aria-pressed", (active && locFollow) ? "true" : "false");
-  txt.textContent = !active ? "我的位置"
-    : !locHasFix ? "定位中…"
-    : locFollow ? "跟隨中" : "我的位置";
-  btn.setAttribute("aria-label", !active ? "顯示我的即時位置"
-    : locFollow ? "正在跟隨我的位置，拖曳地圖可暫停跟隨"
-    : "回到我的位置並跟隨");
-}
-function setLocStatus(key, html, isError){
-  if(key === locStatusKey) return;
-  locStatusKey = key;
-  var box = document.getElementById("locateStatus");
-  if(!box) return;
-  if(!html){ box.hidden = true; box.innerHTML = ""; box.classList.remove("error"); return; }
-  box.hidden = false;
-  box.classList.toggle("error", !!isError);
-  box.innerHTML = html;
-  var stop = document.getElementById("locStop");
-  if(stop) stop.addEventListener("click", stopLocate);
-}
-function locActiveStatus(){
-  var msg;
-  if(!myPos || !myPos.inside)
-    msg = "你目前在地圖範圍外，藍點先不顯示；回到高雄市區附近會自動出現。";
-  else if(myPos.inset)
-    msg = "你在" + myPos.inset + "一帶，藍點標在左側遠區示意框裡，會即時更新。";
-  else
-    msg = "藍點是你的位置，會即時更新" + (locFollow ? "並跟隨置中；拖曳地圖可暫停跟隨。" : "。");
-  setLocStatus("active:" + (myPos ? (myPos.inside ? (myPos.inset||"in") : "out") : "?") + ":" + locFollow,
-    "<span>" + msg + "位置只顯示在這台裝置上，不會上傳或儲存。</span>"
-    + '<button type="button" class="loc-stop" id="locStop">停止定位</button>');
-}
-function stopLocate(){
-  if(locWatchId !== null && navigator.geolocation) navigator.geolocation.clearWatch(locWatchId);
-  locWatchId = null;
-  locFollow = false;
-  locHasFix = false;
-  myPos = null;
-  drawMyLocation();
-  setLocStatus("idle", "");
-  refreshLocBtn();
-}
-function locError(err){
-  if(locHasFix){
-    /* 已有位置時多半是訊號暫時中斷，繼續 watch，藍點停在最後位置 */
-    setLocStatus("stale",
-      "<span>定位訊號暫時中斷，藍點停在最後位置，恢復後會自動更新。</span>"
-      + '<button type="button" class="loc-stop" id="locStop">停止定位</button>');
-    return;
-  }
-  var why = !err ? "定位失敗"
-    : err.code === 1 ? "定位權限被拒絕，請允許這個網站使用位置"
-    : err.code === 3 ? "定位逾時，抓不到位置"
-    : "目前抓不到位置";
-  stopLocate();
-  setLocStatus("error",
-    "<span>" + why + "。若你是在 LINE 裡打開這個連結，LINE 常會擋定位，請改用手機預設瀏覽器（Safari／Chrome）開啟再試一次。</span>",
-    true);
-}
-function startLocate(){
-  if(!navigator.geolocation || !window.isSecureContext){
-    setLocStatus("error",
-      "<span>這個瀏覽器不支援定位，或目前不是安全連線。若你是在 LINE 裡打開這個連結，請改用手機預設瀏覽器（Safari／Chrome）開啟再試一次。</span>",
-      true);
-    return;
-  }
-  locFollow = true;
-  locHasFix = false;
-  setLocStatus("locating", "<span>正在定位…位置只顯示在這台裝置上，不會上傳或儲存。</span>");
-  locWatchId = navigator.geolocation.watchPosition(function(pos){
-    var first = !locHasFix;
-    locHasFix = true;
-    myPos = locPoint(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy);
-    if(locFollow) centerOnMe(first);
-    drawMyLocation();
-    locActiveStatus();
-    refreshLocBtn();
-  }, locError, {enableHighAccuracy:true, maximumAge:5000, timeout:20000});
-  refreshLocBtn();
-}
-function pauseLocFollow(){
-  if(locWatchId !== null && locFollow){
-    locFollow = false;
-    refreshLocBtn();
-    if(locHasFix) locActiveStatus();
-  }
-}
-function initLocate(){
-  var btn = document.getElementById("mapLocate");
-  if(!btn) return;
-  btn.addEventListener("click", function(){
-    if(locWatchId === null){ startLocate(); return; }
-    /* 已在定位：重新置中並跟隨 */
-    locFollow = true;
-    centerOnMe(true);
-    refreshLocBtn();
-    if(locHasFix) locActiveStatus();
-  });
-  refreshLocBtn();
-}
-
-function renderMap(){
-  if(!pinPos) computePinPos();
-  var svg = document.getElementById("shopMap");
-  var onMap = DATA.filter(function(r){ return COORDS[r.name] && !isKicked(r) && inCategory(r); });
-  var unknown = DATA.filter(function(r){ return !COORDS[r.name] && !isKicked(r) && inCategory(r); });
-  if(mapSelected && !byId(mapSelected)) mapSelected = null;
-  if(mapSelected && isKicked(byId(mapSelected))) mapSelected = null;
-  if(mapSelected && !inCategory(byId(mapSelected))) mapSelected = null;
-
-  var html = mapBasemap();
-  /* 選中的標記最後畫，確保在最上層 */
-  var ordered = onMap.slice().sort(function(a,b){
-    return (a.id===mapSelected?1:0) - (b.id===mapSelected?1:0);
-  });
-  ordered.forEach(function(r){
-    var c = COORDS[r.name], p = pinPos[r.id], st = entry(r);
-    var approx = c.precision === "area" || c.precision === "place";
-    var sel = r.id === mapSelected;
-    html += '<g class="pin" data-pin="'+esc(r.id)+'" tabindex="0" role="button" aria-label="'+esc(r.name)+'，'+esc(r.district)+'，'+esc(categoryOf(r))+'，'+(st.eaten?"吃過了":"待吃")+'">'
-      + '<circle class="pin-hit" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="11"/>'
-      + (approx ? '<circle class="pin-approx" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="13.5"/>' : '')
-      + (sel ? '<circle class="pin-sel" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="16"/>' : '')
-      + (st.eaten ? '<circle class="pin-done-ring" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="12.5"/>' : '')
-      + '<circle class="pin-dot '+(categoryOf(r)==="咖啡甜點"?"cafe":"meal")+'" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="9"/>'
-      + (st.eaten
-          ? '<text class="pin-check" x="'+p.x.toFixed(1)+'" y="'+(p.y+4).toFixed(1)+'">✓</text>'
-          : '<circle class="pin-core" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="3.2"/>')
-      + '</g>';
-  });
-  html += myLocSvg(); /* 我的位置藍點畫在所有標記最上層 */
-  svg.innerHTML = html;
-  applyMapVB();
-
-  document.getElementById("mapCount").textContent =
-    (currentCategory === "全部" ? "" : currentCategory + "・")
-    + onMap.length + " 家標在地圖上" + (unknown.length ? "・" + unknown.length + " 家位置待確認" : "");
-
-  Array.prototype.forEach.call(svg.querySelectorAll("[data-pin]"), function(g){
-    g.addEventListener("click", function(){
-      if(mapDragMoved) return;
-      var id = g.getAttribute("data-pin");
-      if(mapSelected === id){ jumpToCard(id); return; }
-      mapSelected = id;
-      renderMap();
-    });
-    g.addEventListener("keydown", function(ev){
-      if(ev.key === "Enter" || ev.key === " "){
-        ev.preventDefault();
-        var id = g.getAttribute("data-pin");
-        if(mapSelected === id) jumpToCard(id);
-        else { mapSelected = id; renderMap(); }
-      }
-    });
-  });
-
-  var info = document.getElementById("mapInfo");
-  if(mapSelected){
-    var r = byId(mapSelected), st2 = entry(r), c2 = COORDS[r.name];
-    var approx2 = c2 && (c2.precision === "area" || c2.precision === "place");
-    info.innerHTML = '<span class="mi-name">'+esc(r.name)+'</span> '
-      + '<span class="mi-meta">'+esc(r.district)+'・'+esc(categoryOf(r))+'・'+esc(r.type)
-      + (st2.eaten ? '・✓ 吃過了' : '・待吃')
-      + (st2.rating ? '・個人評分 '+st2.rating+' 星' : '')
-      + (approx2 ? '・位置近似' : '')+'</span>'
-      + '<button type="button" class="map-jump" id="mapJump">看這家卡片 ↓</button>'
-      + gmapsBtn(r, "map-gmap");
-    document.getElementById("mapJump").addEventListener("click", function(){ jumpToCard(r.id); });
-  }else{
-    info.textContent = "點地圖上的標記，這裡會顯示店名。";
-  }
-
-  var unk = document.getElementById("mapUnknown");
-  if(unknown.length){
-    unk.innerHTML = '<p>位置待確認（地址還不完整，先不標在地圖上，點店名看卡片）：</p>'
-      + '<div class="unknown-chips">'
-      + unknown.map(function(r){
-          return '<button type="button" class="unknown-chip" data-unknown="'+esc(r.id)+'">'+esc(r.name)+'</button>';
-        }).join("")
-      + '</div>';
-    Array.prototype.forEach.call(unk.querySelectorAll("[data-unknown]"), function(btn){
-      btn.addEventListener("click", function(){ jumpToCard(btn.getAttribute("data-unknown")); });
-    });
-  }else{
-    unk.innerHTML = "";
-  }
-}
-
-function jumpToCard(id){
-  /* 先解除可能擋住卡片的篩選，確保跳得到 */
-  currentTab = "全部";
-  if(byId(id) && !inCategory(byId(id))) currentCategory = "全部";
-  document.getElementById("search").value = "";
-  document.getElementById("onlyUneaten").checked = false;
-  mapSelected = id;
-  render();
-  var card = document.querySelector('.card[data-id="'+id+'"]');
-  if(!card) return;
-  card.scrollIntoView({behavior:"smooth", block:"center"});
-  card.classList.add("flash");
-  setTimeout(function(){ card.classList.remove("flash"); }, 1800);
-}
-
-var mapDragMoved = false;
-function initMap(){
-  var svg = document.getElementById("shopMap");
-  Array.prototype.forEach.call(document.querySelectorAll("#mapZones .zone-chip"), function(btn){
-    btn.addEventListener("click", function(){
-      pauseLocFollow();
-      var z = MAP_ZONES[btn.getAttribute("data-zone")];
-      mapVB = {x:z.x, y:z.y, w:z.w};
-      Array.prototype.forEach.call(document.querySelectorAll("#mapZones .zone-chip"), function(b){
-        b.setAttribute("aria-pressed", b===btn ? "true" : "false");
-      });
-      applyMapVB();
-    });
-  });
-  function zoom(factor){
-    pauseLocFollow();
-    var cx = mapVB.x + mapVB.w/2, cy = mapVB.y + mapVB.w/2;
-    mapVB.w = Math.max(140, Math.min(MAP_W, mapVB.w*factor));
-    mapVB.x = cx - mapVB.w/2;
-    mapVB.y = cy - mapVB.w/2;
-    applyMapVB();
-  }
-  document.getElementById("mapZoomIn").addEventListener("click", function(){ zoom(0.68); });
-  document.getElementById("mapZoomOut").addEventListener("click", function(){ zoom(1.47); });
-  document.getElementById("mapZoomReset").addEventListener("click", function(){
-    pauseLocFollow();
-    mapVB = {x:0, y:0, w:600};
-    Array.prototype.forEach.call(document.querySelectorAll("#mapZones .zone-chip"), function(b){
-      b.setAttribute("aria-pressed", b.getAttribute("data-zone")==="all" ? "true" : "false");
-    });
-    applyMapVB();
-  });
-
-  /* 拖曳平移＋雙指縮放（Pointer Events，LINE 內建瀏覽器也支援） */
-  var pointers = {}, lastDist = 0, startX = 0, startY = 0;
-  svg.addEventListener("pointerdown", function(ev){
-    pointers[ev.pointerId] = {x:ev.clientX, y:ev.clientY};
-    startX = ev.clientX; startY = ev.clientY;
-    mapDragMoved = false;
-    if(Object.keys(pointers).length === 2){
-      var ps = Object.keys(pointers).map(function(k){ return pointers[k]; });
-      lastDist = Math.hypot(ps[0].x-ps[1].x, ps[0].y-ps[1].y);
-    }
-  });
-  svg.addEventListener("pointermove", function(ev){
-    if(!pointers[ev.pointerId]) return;
-    var prev = pointers[ev.pointerId];
-    pointers[ev.pointerId] = {x:ev.clientX, y:ev.clientY};
-    var rect = svg.getBoundingClientRect();
-    var scale = mapVB.w / rect.width;
-    var ids = Object.keys(pointers);
-    if(ids.length === 2){
-      var ps = ids.map(function(k){ return pointers[k]; });
-      var dist = Math.hypot(ps[0].x-ps[1].x, ps[0].y-ps[1].y);
-      if(lastDist > 0 && dist > 0){
-        var cx = mapVB.x + mapVB.w/2, cy = mapVB.y + mapVB.w/2;
-        mapVB.w = Math.max(140, Math.min(MAP_W, mapVB.w * lastDist / dist));
-        mapVB.x = cx - mapVB.w/2;
-        mapVB.y = cy - mapVB.w/2;
-      }
-      lastDist = dist;
-      mapDragMoved = true;
-      pauseLocFollow();
-      applyMapVB();
-    }else if(ids.length === 1){
-      if(Math.hypot(ev.clientX-startX, ev.clientY-startY) > 6){ mapDragMoved = true; pauseLocFollow(); }
-      if(mapDragMoved){
-        mapVB.x -= (ev.clientX - prev.x) * scale;
-        mapVB.y -= (ev.clientY - prev.y) * scale;
-        applyMapVB();
-      }
-    }
-  });
-  function endPointer(ev){
-    delete pointers[ev.pointerId];
-    lastDist = 0;
-    /* 讓 click 事件先判斷完是否為拖曳，再清除旗標 */
-    setTimeout(function(){ mapDragMoved = false; }, 60);
-  }
-  svg.addEventListener("pointerup", endPointer);
-  svg.addEventListener("pointercancel", endPointer);
-  svg.addEventListener("wheel", function(ev){
-    if(!ev.ctrlKey) return;
-    ev.preventDefault();
-    zoom(ev.deltaY < 0 ? 0.85 : 1.18);
-  }, {passive:false});
-}
-
 DATA.forEach(function(r){ entry(r); }); /* 把舊版以 id 為鍵的進度搬到店名鍵下 */
 saveState();
 buildTabs();
-initMap();
-initLocate();
 initCategoryChips();
 render();
 
-/* 回到地圖：地圖捲出畫面上方後才顯示浮動按鈕 */
-(function(){
-  var mapBox = document.getElementById("mapBox");
-  var btn = document.getElementById("backToMap");
-  if(!mapBox || !btn) return;
-  function update(){
-    btn.hidden = !(mapBox.getBoundingClientRect().bottom < 0);
-  }
-  if("IntersectionObserver" in window){
-    new IntersectionObserver(update).observe(mapBox);
-  }
-  window.addEventListener("scroll", update, {passive:true});
-  window.addEventListener("resize", update);
-  update();
-  btn.addEventListener("click", function(){
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    mapBox.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"start"});
-    mapBox.focus({preventScroll:true});
-  });
-})();
 </script>
 </body>
 </html>
