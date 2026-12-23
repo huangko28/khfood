@@ -261,14 +261,30 @@ h2.district .count{color:var(--muted);font-size:.9rem;font-weight:400;white-spac
 .empty{text-align:center;color:var(--muted);padding:44px 12px;font-size:1.02rem}
 footer{margin-top:38px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.88rem}
 footer p{margin:.45em 0}
-.more-notes{margin-top:10px}
-.more-notes summary{
+.more-notes,.removed-notes{margin-top:10px}
+.more-notes summary,.removed-notes summary{
   cursor:pointer;min-height:44px;display:flex;align-items:center;
   font-weight:700;color:var(--accent);list-style:none;-webkit-tap-highlight-color:transparent;
 }
-.more-notes summary::-webkit-details-marker{display:none}
-.more-notes summary::after{content:"▸";margin-left:8px;font-size:.9em}
-.more-notes[open] summary::after{content:"▾"}
+.more-notes summary::-webkit-details-marker,.removed-notes summary::-webkit-details-marker{display:none}
+.more-notes summary::after,.removed-notes summary::after{content:"▸";margin-left:8px;font-size:.9em}
+.more-notes[open] summary::after,.removed-notes[open] summary::after{content:"▾"}
+.removed-list{list-style:none;margin:6px 0 4px;padding:0}
+.removed-list li{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;
+  padding:9px 2px;border-top:1px dashed var(--line);
+}
+.removed-list li:first-child{border-top:0}
+.removed-name{font-weight:700;color:var(--ink)}
+.removed-tag{
+  flex:0 0 auto;font-size:.78rem;font-weight:700;color:var(--accent);
+  background:var(--accent-soft);border-radius:99px;padding:2px 9px;white-space:nowrap;
+}
+.removed-reason{flex:1 1 100%;color:var(--muted)}
+@media (min-width:640px){.removed-reason{flex:1 1 auto}}
+.removed-rating-box{margin-top:10px}
+.removed-rating-box[hidden]{display:none}
+.removed-rating-head{font-weight:700;color:var(--ink);margin:.45em 0 0}
 .clear-btn{
   margin-top:14px;border:1px solid var(--line);background:transparent;color:var(--muted);
   border-radius:99px;padding:9px 16px;min-height:42px;font-size:.92rem;cursor:pointer;font-family:inherit;
@@ -287,8 +303,6 @@ footer p{margin:.45em 0}
   flex:0 0 auto;border:1.5px solid var(--gold);background:transparent;color:var(--gold);
   border-radius:99px;padding:7px 16px;min-height:40px;font-size:.95rem;font-weight:700;cursor:pointer;font-family:inherit;
 }
-.removed-box{margin-top:14px;font-size:.92rem}
-.removed-box[hidden]{display:none}
 .map-box{scroll-margin-top:12px}
 .map-box:focus{outline:none}
 .back-to-map{
@@ -432,7 +446,22 @@ body:has(.toast:not([hidden])) .back-to-map{
       <p>離線小提示：第一次用網路打開後，把這頁「加入主畫面」，之後沒網路時多半也能從主畫面打開這本小書（清單、縮圖、打勾和筆記都在這台裝置上）；若打不開，連上網路重新整理一次就好。</p>
       <p>地圖是依店家座標投影的簡化示意圖（海岸線與愛河僅供看方位，虛線行政區界依公開行政區邊界資料簡化描繪），164 家都有座標，市場與夜市攤位標在市場／夜市位置。彌陀、阿蓮、美濃三區離市區較遠，放在地圖左側海面的「遠區示意放大」框裡（相對方位示意，非真比例），點上方「遠區・彌陀阿蓮美濃」可放大看。實際位置與路線請以導航為準。分類切換（全部／正餐／咖啡甜點）會同時篩選地圖標記與下方清單：早午餐歸正餐，咖啡廳、甜點、飲料、麵包歸咖啡甜點。</p>
     </details>
-    <p class="removed-box" id="removedBox" hidden>已移除 <span id="removedCount">0</span> 家（評 3 顆星以下）。<button class="clear-btn" id="restoreRemoved" type="button" style="margin-top:0">全部加回來</button></p>
+    <details class="removed-notes">
+      <summary>已移除店家（<span id="removedTotal">5</span> 家）</summary>
+      <p>這些店已從小書移除，之後更新也不會再加回來。</p>
+      <ul class="removed-list">
+        <li><span class="removed-name">待確認（未具名咖啡廳）</span><span class="removed-tag">查不到</span><span class="removed-reason">Google 地圖查無店名與地點</span></li>
+        <li><span class="removed-name">繼光香香雞</span><span class="removed-tag">無法確定分店</span><span class="removed-reason">高雄多分店，原貼文未寫分店，無法確定是哪一家</span></li>
+        <li><span class="removed-name">地圖連結（店名未知）</span><span class="removed-tag">查不到</span><span class="removed-reason">店名未知，無從查起</span></li>
+        <li><span class="removed-name">旗津美食清單（店名在影片中，caption 未列）</span><span class="removed-tag">合集無單店</span><span class="removed-reason">合集貼文，無法對應單一店家</span></li>
+        <li><span class="removed-name">三輪懷舊肉燥飯 建工店</span><span class="removed-tag">已歇業</span><span class="removed-reason">Google 地圖標示已歇業（同篇貼文的文忠店保留）</span></li>
+      </ul>
+      <div class="removed-rating-box" id="removedBox" hidden>
+        <p class="removed-rating-head">你評 3 顆星以下移除的（<span id="removedCount">0</span> 家）</p>
+        <ul class="removed-list" id="removedRatingList"></ul>
+        <button class="clear-btn" id="restoreRemoved" type="button">全部加回來</button>
+      </div>
+    </details>
     <button class="clear-btn" id="clearAll" type="button">清除所有打勾、評分與筆記</button>
   </footer>
 </div>
@@ -3229,9 +3258,15 @@ function updateProgress(){
   document.getElementById("progressBar").style.width = (main.length ? (eaten/main.length*100) : 0) + "%";
   document.getElementById("progressBarWrap").setAttribute("aria-valuemax", String(main.length));
   document.getElementById("progressBarWrap").setAttribute("aria-valuenow", String(eaten));
-  var removed = DATA.filter(isKicked).length;
-  document.getElementById("removedBox").hidden = removed === 0;
-  document.getElementById("removedCount").textContent = String(removed);
+  var kicked = DATA.filter(isKicked);
+  document.getElementById("removedBox").hidden = kicked.length === 0;
+  document.getElementById("removedCount").textContent = String(kicked.length);
+  document.getElementById("removedTotal").textContent = String(5 + kicked.length);
+  document.getElementById("removedRatingList").innerHTML = kicked.map(function(r){
+    return '<li><span class="removed-name">' + esc(r.name) + '</span>' +
+      '<span class="removed-tag">評 ' + entry(r).rating + ' 顆星</span>' +
+      '<span class="removed-reason">評 3 顆星（含）以下，自動移除</span></li>';
+  }).join("");
   document.getElementById("progressHint").textContent =
     eaten === 0 ? "還沒開始，先挑一家左營的吧。打勾、評分和筆記會存在這台裝置上。"
     : eaten === main.length ? "全部吃完了，太厲害了 🎉"
