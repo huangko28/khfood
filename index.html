@@ -222,6 +222,25 @@ footer p{margin:.45em 0}
   flex:0 0 auto;border:1.5px solid var(--gold);background:transparent;color:var(--gold);
   border-radius:99px;padding:7px 16px;min-height:40px;font-size:.95rem;font-weight:700;cursor:pointer;font-family:inherit;
 }
+.to-top{
+  position:fixed;left:50%;z-index:19;
+  bottom:calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  transform:translate(-50%, 16px);
+  min-height:48px;border:1.5px solid var(--accent);border-radius:99px;
+  background:var(--accent);color:#fff;padding:11px 22px;
+  font-size:1rem;font-weight:700;font-family:inherit;cursor:pointer;
+  box-shadow:0 6px 20px rgba(120,52,20,.32);white-space:nowrap;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease,visibility .25s,bottom .25s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+@media (prefers-color-scheme: dark){.to-top{color:#241611}}
+.to-top.show{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%, 0)}
+.to-top.toast-open{
+  bottom:calc(92px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+}
+.to-top:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.to-top{transition:none}}
 @media (min-width:640px){
   .wrap{padding:28px 24px 56px}
   h1{font-size:2.2rem}
@@ -333,6 +352,8 @@ footer p{margin:.45em 0}
   <span id="kickMsg"></span>
   <button type="button" id="kickUndo">復原</button>
 </div>
+
+<button type="button" class="to-top" id="toTop" aria-label="回到最上面">↑ 回到最上面</button>
 
 
 <script>
@@ -3160,11 +3181,13 @@ function showKickToast(r, prevRating){
   document.getElementById("kickMsg").textContent =
     "「" + r.name + "」評 " + entry(r).rating + " 顆星，已從小書移除。";
   document.getElementById("kickToast").hidden = false;
+  document.getElementById("toTop").classList.add("toast-open");
   clearTimeout(kickTimer);
   kickTimer = setTimeout(hideKickToast, 6000);
 }
 function hideKickToast(){
   document.getElementById("kickToast").hidden = true;
+  document.getElementById("toTop").classList.remove("toast-open");
   lastKick = null;
 }
 document.getElementById("kickUndo").addEventListener("click", function(){
@@ -3231,6 +3254,17 @@ document.getElementById("clearAll").addEventListener("click", function(){
   hideKickToast();
   saveState();
   render();
+});
+
+var toTopBtn = document.getElementById("toTop");
+function updateToTop(){
+  toTopBtn.classList.toggle("show", window.scrollY > 600);
+}
+window.addEventListener("scroll", updateToTop, {passive: true});
+updateToTop();
+toTopBtn.addEventListener("click", function(){
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({top: 0, behavior: reduced ? "auto" : "smooth"});
 });
 
 DATA.forEach(function(r){ entry(r); }); /* 把舊版以 id 為鍵的進度搬到店名鍵下 */
