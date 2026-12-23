@@ -279,7 +279,7 @@ footer p{margin:.45em 0}
     <div class="sort-row">
       <label for="sortMode">排序</label>
       <select class="sort-select" id="sortMode" aria-label="排序方式">
-        <option value="default" selected>預設（依行政區）</option>
+        <option value="default" selected>預設（依行政區・區內依距離）</option>
         <option value="rating">依評分排序（高到低）</option>
         <option value="distance">依距離排序（近到遠）</option>
       </select>
@@ -297,7 +297,7 @@ footer p{margin:.45em 0}
       <p>價格、公休日、營業時間等為 IG 貼文裡的資訊，未即時查證，出發前建議再確認。打勾、評分與筆記保存在開啟連結的這台裝置瀏覽器裡，每個人看到的進度互不影響，換裝置或清除瀏覽資料後會歸零。</p>
       <p>離線小提示：第一次用網路打開後，把這頁「加入主畫面」，之後沒網路時多半也能從主畫面打開這本小書（清單、縮圖、打勾和筆記都在這台裝置上）；若打不開，連上網路重新整理一次就好。</p>
       <p>分類切換（全部／正餐／咖啡甜點）篩選下方清單：早午餐歸正餐，咖啡廳、甜點、飲料、麵包歸咖啡甜點。</p>
-      <p>每張卡片的距離以福山公園為起點估算：直線距離乘 1.3 估道路距離，再以市區均速約 30 km/h 估開車時間，所以只供參考；點卡片上的「Google 地圖」按鈕會開從福山公園出發的開車路線規劃，那裡看得到即時路況的實際時間。排序也可以選「依距離排序（近到遠）」。</p>
+      <p>每張卡片的距離以福山公園為起點估算：直線距離乘 1.3 估道路距離，再以市區均速約 30 km/h 估開車時間，所以只供參考；點卡片上的「Google 地圖」按鈕會開從福山公園出發的開車路線規劃，那裡看得到即時路況的實際時間。預設先按行政區分組（區的順序依各區最近一家），區內依距離近到遠；也可以改選「依距離排序（近到遠）」或「依評分排序」。</p>
     </details>
     <details class="removed-notes">
       <summary>已移除店家（<span id="removedTotal">5</span> 家）</summary>
@@ -2913,6 +2913,11 @@ function distOf(r){
   var roadKm = 6371 * 2 * Math.asin(Math.sqrt(a)) * 1.3;
   return {km: roadKm, mins: Math.max(1, Math.round(roadKm / 30 * 60))};
 }
+function byDistance(a, b){
+  var da = distOf(a), db = distOf(b);
+  var diff = (da ? da.km : Infinity) - (db ? db.km : Infinity);
+  return diff !== 0 ? diff : DATA.indexOf(a) - DATA.indexOf(b);
+}
 function distHtml(r){
   var d = distOf(r);
   if(!d) return "";
@@ -3027,6 +3032,7 @@ function render(){
   function section(title, rows, intro){
     var visible = rows.filter(function(r){ return matches(r, q, onlyUneaten); });
     if(!visible.length) return;
+    visible.sort(byDistance);
     shown += visible.length;
     html += '<h2 class="district">'+esc(title)+'<span class="count">'+visible.length+' 家</span></h2>';
     if(intro) html += '<div class="pending-intro">'+intro+'</div>';
@@ -3053,9 +3059,22 @@ function render(){
       html += visible.map(function(r){ return cardHtml(r); }).join("");
     }
   }else if(currentTab === "全部"){
-    DISTRICTS.slice(1).forEach(function(d){
-      section(d, DATA.filter(function(r){return r.group==="主表" && r.district===d;}));
+    /* 預設：先按行政區分組，區的順序依各區最近一家（距福山公園）近到遠，區內同樣依距離 */
+    var districts = DISTRICTS.slice(1).map(function(d){
+      var rows = DATA.filter(function(r){return r.group==="主表" && r.district===d;});
+      var nearest = Infinity;
+      rows.forEach(function(r){
+        if(!matches(r, q, onlyUneaten)) return;
+        var dd = distOf(r);
+        if(dd && dd.km < nearest) nearest = dd.km;
+      });
+      return {d: d, rows: rows, nearest: nearest};
     });
+    districts.sort(function(a, b){
+      return a.nearest !== b.nearest ? a.nearest - b.nearest
+        : DISTRICTS.indexOf(a.d) - DISTRICTS.indexOf(b.d);
+    });
+    districts.forEach(function(x){ section(x.d, x.rows); });
   }else{
     section(currentTab, DATA.filter(function(r){return r.group==="主表" && r.district===currentTab;}));
   }
