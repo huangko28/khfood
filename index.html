@@ -18,13 +18,13 @@
 :root{
   --bg:#fbf4e8; --bg2:#f6e8d2; --card:#fffdf8; --ink:#33261a; --muted:#8a7460;
   --line:#ecdcc4; --accent:#c4502b; --accent-soft:#fbe3d6; --gold:#d99a3d;
-  --green:#3e7d4e; --green-soft:#e2efdf; --chip:#fff6e9; --shadow:0 2px 10px rgba(120,72,20,.10);
+  --green:#3e7d4e; --green-soft:#e2efdf; --chip:#fff6e9; --cafe:#96477f; --cafe-soft:#f6e3f0; --shadow:0 2px 10px rgba(120,72,20,.10);
 }
 @media (prefers-color-scheme: dark){
   :root{
     --bg:#211a14; --bg2:#2a2119; --card:#2e251c; --ink:#f3e7d7; --muted:#bda78e;
     --line:#4a3a2a; --accent:#f0835a; --accent-soft:#4a2c20; --gold:#e0aa55;
-    --green:#8fce9f; --green-soft:#26392a; --chip:#382c20; --shadow:0 2px 10px rgba(0,0,0,.35);
+    --green:#8fce9f; --green-soft:#26392a; --chip:#382c20; --cafe:#d78fc0; --cafe-soft:#46304a; --shadow:0 2px 10px rgba(0,0,0,.35);
   }
 }
 *{box-sizing:border-box}
@@ -86,6 +86,20 @@ h1{font-size:1.9rem;margin:.1em 0 .15em;letter-spacing:.04em}
 }
 .zone-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
 @media (prefers-color-scheme: dark){.zone-chip[aria-pressed="true"]{color:#241611}}
+.map-cats{
+  display:flex;gap:4px;margin:12px 0 2px;padding:4px;
+  background:var(--chip);border:1px solid var(--line);border-radius:99px;
+}
+.cat-chip{
+  flex:1;min-width:0;border:0;background:transparent;color:var(--ink);
+  border-radius:99px;padding:9px 8px;min-height:44px;font-size:.98rem;cursor:pointer;font-family:inherit;
+  white-space:nowrap;-webkit-tap-highlight-color:transparent;
+}
+.cat-chip .cat-count{opacity:.72;font-size:.88em}
+.cat-chip[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:700;box-shadow:var(--shadow)}
+.cat-chip[data-cat="咖啡甜點"][aria-pressed="true"]{background:var(--cafe)}
+.cat-chip:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+@media (prefers-color-scheme: dark){.cat-chip[aria-pressed="true"]{color:#241611}}
 .map-frame{position:relative;aspect-ratio:1/1;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#dcebf0}
 @media (prefers-color-scheme: dark){.map-frame{background:#1d2b33}}
 .map-frame svg{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
@@ -110,8 +124,9 @@ h1{font-size:1.9rem;margin:.1em 0 .15em;letter-spacing:.04em}
 .pin{cursor:pointer;outline:none}
 .pin-hit{fill:transparent}
 .pin-dot{stroke:#fff;stroke-width:2.5}
-.pin-dot.todo{fill:var(--accent)}
-.pin-dot.done{fill:var(--green)}
+.pin-dot.meal{fill:var(--accent)}
+.pin-dot.cafe{fill:var(--cafe)}
+.pin-done-ring{fill:none;stroke:var(--green);stroke-width:3.5}
 .pin-core{fill:#fff}
 .pin-check{fill:#fff;font-size:16px;font-weight:700;text-anchor:middle}
 .pin-approx{fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:4 3.5}
@@ -135,8 +150,13 @@ h1{font-size:1.9rem;margin:.1em 0 .15em;letter-spacing:.04em}
 }
 .map-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:.88rem;color:var(--muted)}
 .map-legend .dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
-.map-legend .dot.todo{background:var(--accent)}
-.map-legend .dot.done{background:var(--green)}
+.map-legend .dot.meal{background:var(--accent)}
+.map-legend .dot.cafe{background:var(--cafe)}
+.map-legend .dot.done-ring{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:16px;height:16px;background:transparent;border:3px solid var(--green);
+  box-shadow:none;color:var(--green);font-size:10px;font-weight:700;line-height:1;vertical-align:-3px;
+}
 .map-legend .dot.approx{background:transparent;border:2px dashed var(--gold);box-shadow:none}
 .map-legend .bound{display:inline-block;width:22px;border-top:3px dashed #b08954;vertical-align:middle;margin-right:5px}
 @media (prefers-color-scheme: dark){.map-legend .bound{border-top-color:#c9a06a}}
@@ -198,6 +218,8 @@ h2.district .count{color:var(--muted);font-size:.9rem;font-weight:400;white-spac
   font-size:.8rem;border-radius:99px;padding:2px 10px;background:var(--accent-soft);color:var(--accent);font-weight:600;
 }
 .badge.type{background:var(--chip);color:var(--muted);border:1px solid var(--line);font-weight:500}
+.badge.cat-meal{background:var(--accent-soft);color:var(--accent)}
+.badge.cat-cafe{background:var(--cafe-soft);color:var(--cafe)}
 .badge.done{background:var(--green-soft);color:var(--green)}
 .meta{color:var(--muted);font-size:.88rem;margin-top:9px}
 .note-text{margin:8px 0 0;font-size:.97rem}
@@ -343,6 +365,11 @@ body:has(.toast:not([hidden])) .back-to-map{
       <strong>店家地圖</strong>
       <span class="map-count" id="mapCount"></span>
     </div>
+    <div class="map-cats" id="mapCats" role="group" aria-label="分類切換，地圖與下方清單同步">
+      <button type="button" class="cat-chip" data-cat="全部" aria-pressed="true">全部 <span class="cat-count" data-cat-count="全部">30</span></button>
+      <button type="button" class="cat-chip" data-cat="正餐" aria-pressed="false">正餐 <span class="cat-count" data-cat-count="正餐">26</span></button>
+      <button type="button" class="cat-chip" data-cat="咖啡甜點" aria-pressed="false">咖啡甜點 <span class="cat-count" data-cat-count="咖啡甜點">4</span></button>
+    </div>
     <div class="map-zones" id="mapZones" role="group" aria-label="地圖範圍">
       <button type="button" class="zone-chip" data-zone="all" aria-pressed="true">全部</button>
       <button type="button" class="zone-chip" data-zone="north" aria-pressed="false">北・楠梓左營</button>
@@ -360,8 +387,9 @@ body:has(.toast:not([hidden])) .back-to-map{
       </div>
     </div>
     <div class="map-legend">
-      <span><span class="dot todo"></span>待吃</span>
-      <span><span class="dot done"></span>吃過了</span>
+      <span><span class="dot meal"></span>正餐</span>
+      <span><span class="dot cafe"></span>咖啡甜點</span>
+      <span><span class="dot done-ring">✓</span>吃過了</span>
       <span><span class="bound"></span>行政區界</span>
       <span>可拖曳、雙指縮放；點標記看店名，再點一次跳到卡片</span>
     </div>
@@ -392,7 +420,7 @@ body:has(.toast:not([hidden])) .back-to-map{
     <p>價格、公休日、營業時間等為 IG 貼文裡的資訊，未即時查證，出發前建議再確認。打勾、評分與筆記保存在開啟連結的這台裝置瀏覽器裡，每個人看到的進度互不影響，換裝置或清除瀏覽資料後會歸零。</p>
     <p>離線小提示：第一次用網路打開後，把這頁「加入主畫面」，之後沒網路時多半也能從主畫面打開這本小書（清單、縮圖、打勾和筆記都在這台裝置上）；若打不開，連上網路重新整理一次就好。</p>
     <p>評 3 顆星（含）以下的店會直接從小書移除，不再出現在清單裡。</p>
-    <p>地圖是依店家座標投影的簡化示意圖（海岸線與愛河僅供看方位，虛線行政區界依公開行政區邊界資料簡化描繪），30 家座標都已查證到門牌地址。美濃區在市區東北方較遠，地圖右下以「美濃區・東北方示意放大」插圖框標示（虛線為美濃區界示意），點上方「東北・美濃」可放大看。實際位置與路線請以導航為準。</p>
+    <p>地圖是依店家座標投影的簡化示意圖（海岸線與愛河僅供看方位，虛線行政區界依公開行政區邊界資料簡化描繪），30 家座標都已查證到門牌地址。美濃區在市區東北方較遠，地圖右下以「美濃區・東北方示意放大」插圖框標示（虛線為美濃區界示意），點上方「東北・美濃」可放大看。實際位置與路線請以導航為準。分類切換（全部／正餐／咖啡甜點）會同時篩選地圖標記與下方清單：早午餐歸正餐，咖啡廳、甜點、飲料、麵包歸咖啡甜點。</p>
     <p class="removed-box" id="removedBox" hidden>已移除 <span id="removedCount">0</span> 家（評 3 顆星以下）。<button class="clear-btn" id="restoreRemoved" type="button" style="margin-top:0">全部加回來</button></p>
     <button class="clear-btn" id="clearAll" type="button">清除所有打勾、評分與筆記</button>
   </footer>
@@ -415,6 +443,7 @@ var DATA = [
   "name": "APINARA（漢神巨蛋店）",
   "district": "左營區",
   "type": "泰式料理",
+  "category": "正餐",
   "source": "朋友轉傳",
   "date": "2026-12-09",
   "links": [
@@ -428,6 +457,7 @@ var DATA = [
   "name": "謙稻鍋燒 sign in",
   "district": "左營區",
   "type": "鍋燒意麵",
+  "category": "正餐",
   "source": "朋友轉傳",
   "date": "2026-06-13、2026-08-27",
   "links": [
@@ -442,6 +472,7 @@ var DATA = [
   "name": "放下麵子",
   "district": "左營區",
   "type": "麵店",
+  "category": "正餐",
   "source": "朋友轉傳",
   "date": "2026-06-13",
   "links": [
@@ -455,6 +486,7 @@ var DATA = [
   "name": "和林拾麵",
   "district": "左營區",
   "type": "拌麵",
+  "category": "正餐",
   "source": "朋友轉傳",
   "date": "2026-06-13",
   "links": [
@@ -468,6 +500,7 @@ var DATA = [
   "name": "帕里巴黎 Buffet",
   "district": "左營區",
   "type": "自助餐Buffet",
+  "category": "正餐",
   "source": "朋友轉傳",
   "date": "2026-10-24",
   "links": [
@@ -481,6 +514,7 @@ var DATA = [
   "name": "咖啡麵包（捷運左營站，店名待確認）",
   "district": "左營區",
   "type": "麵包",
+  "category": "咖啡甜點",
   "source": "朋友轉傳",
   "date": "2026-11-09",
   "links": [
@@ -494,6 +528,7 @@ var DATA = [
   "name": "The Baker's Kitchen Co.",
   "district": "苓雅區",
   "type": "早午餐／手作麵包",
+  "category": "正餐",
   "source": "收藏",
   "date": "2025-03-20",
   "links": [
@@ -507,6 +542,7 @@ var DATA = [
   "name": "蓁香茗茶",
   "district": "苓雅區",
   "type": "茶飲",
+  "category": "咖啡甜點",
   "source": "朋友轉傳",
   "date": "2026-07-20",
   "links": [
@@ -520,6 +556,7 @@ var DATA = [
   "name": "陳50年老店老牌白糖粿",
   "district": "苓雅區",
   "type": "白糖粿/小吃",
+  "category": "咖啡甜點",
   "source": "朋友轉傳",
   "date": "2026-07-20",
   "links": [
@@ -533,6 +570,7 @@ var DATA = [
   "name": "阿婆意麵",
   "district": "苓雅區",
   "type": "意麵",
+  "category": "正餐",
   "source": "朋友轉傳",
   "date": "2026-07-20",
   "links": [
@@ -546,6 +584,7 @@ var DATA = [
   "name": "鄧記家常牛肉麵",
   "district": "苓雅區",
   "type": "牛肉麵",
+  "category": "正餐",
   "source": "朋友轉傳",
   "date": "2026-06-13",
   "links": [
@@ -559,6 +598,7 @@ var DATA = [
   "name": "Lee & Daughters 李氏商行",
   "district": "前鎮區",
   "type": "早午餐",
+  "category": "正餐",
   "source": "收藏",
   "date": "2024-04-25",
   "links": [
@@ -572,6 +612,7 @@ var DATA = [
   "name": "Porto Brezza 海洋微風",
   "district": "前鎮區",
   "type": "歐陸料理/景觀餐廳",
+  "category": "正餐",
   "source": "朋友轉傳",
   "date": "2026-12-12",
   "links": [
@@ -585,6 +626,7 @@ var DATA = [
   "name": "SERENA全日餐廳（高雄日航酒店）",
   "district": "前鎮區",
   "type": "自助餐Buffet",
+  "category": "正餐",
   "source": "朋友轉傳",
   "date": "2026-10-24",
   "links": [
@@ -598,6 +640,7 @@ var DATA = [
   "name": "文璋陽春麵",
   "district": "前鎮區",
   "type": "陽春麵",
+  "category": "正餐",
   "source": "朋友轉傳",
   "date": "2026-07-20",
   "links": [
@@ -611,6 +654,7 @@ var DATA = [
   "name": "Mumu Kitchen 烘烤燕麥",
   "district": "三民區",
   "type": "早午餐",
+  "category": "正餐",
   "source": "收藏",
   "date": "2025-03-20",
   "links": [
@@ -624,6 +668,7 @@ var DATA = [
   "name": "侯記鴨肉飯",
   "district": "三民區",
   "type": "鴨肉飯",
+  "category": "正餐",
   "source": "朋友轉傳",
   "date": "2026-07-20",
   "links": [
@@ -637,6 +682,7 @@ var DATA = [
   "name": "花嶼茶樓",
   "district": "楠梓區",
   "type": "餐廳（飯/麵/小點）",
+  "category": "正餐",
   "source": "朋友轉傳",
   "date": "2026-12-01",
   "links": [
@@ -650,6 +696,7 @@ var DATA = [
   "name": "桑桔壽司",
   "district": "楠梓區",
   "type": "壽司",
+  "category": "正餐",
   "source": "朋友轉傳",
   "date": "2026-11-09",
   "links": [
@@ -663,6 +710,7 @@ var DATA = [
   "name": "Humble cafe",
   "district": "鼓山區",
   "type": "早午餐／咖啡廳",
+  "category": "正餐",
   "source": "收藏",
   "date": "2025-03-20",
   "links": [
@@ -676,6 +724,7 @@ var DATA = [
   "name": "三輪懷舊肉燥飯 文忠店",
   "district": "鼓山區",
   "type": "肉燥飯/小吃",
+  "category": "正餐",
   "source": "朋友轉傳",
   "date": "2024-01-11",
   "links": [
@@ -689,6 +738,7 @@ var DATA = [
   "name": "李家圓仔湯",
   "district": "鹽埕區",
   "type": "圓仔湯/甜湯",
+  "category": "咖啡甜點",
   "source": "朋友轉傳",
   "date": "2026-07-20",
   "links": [
@@ -702,6 +752,7 @@ var DATA = [
   "name": "BASSOTTO PIZZA 巴索托拿坡里披薩",
   "district": "新興區",
   "type": "披薩/義式",
+  "category": "正餐",
   "source": "朋友轉傳",
   "date": "2026-03-29",
   "links": [
@@ -715,6 +766,7 @@ var DATA = [
   "name": "曼菲斯牛排",
   "district": "楠梓區",
   "type": "牛排",
+  "category": "正餐",
   "source": "朋友轉傳",
   "date": "2026-11-09",
   "links": [
@@ -728,6 +780,7 @@ var DATA = [
   "name": "菜包李小吃部",
   "district": "前金區",
   "type": "小吃",
+  "category": "正餐",
   "source": "朋友轉傳",
   "date": "2026-08-09",
   "links": [
@@ -741,6 +794,7 @@ var DATA = [
   "name": "復興北外婆家－裕誠店",
   "district": "鼓山區",
   "type": "功夫家常菜",
+  "category": "正餐",
   "source": "朋友轉傳",
   "date": "2026-11-02",
   "links": [
@@ -754,6 +808,7 @@ var DATA = [
   "name": "教父牛排",
   "district": "鼓山區",
   "type": "牛排",
+  "category": "正餐",
   "source": "朋友轉傳",
   "date": "2026-12-02",
   "links": [
@@ -767,6 +822,7 @@ var DATA = [
   "name": "旭集",
   "district": "鼓山區",
   "type": "日式Buffet",
+  "category": "正餐",
   "source": "朋友轉傳",
   "date": "2026-11-30",
   "links": [
@@ -780,6 +836,7 @@ var DATA = [
   "name": "序．鍋燒",
   "district": "左營區",
   "type": "鍋燒意麵",
+  "category": "正餐",
   "source": "朋友轉傳",
   "date": "2026-06-17",
   "links": [],
@@ -791,6 +848,7 @@ var DATA = [
   "name": "美濃八分飽海產店",
   "district": "美濃區",
   "type": "海產/中式餐廳",
+  "category": "正餐",
   "source": "朋友轉傳",
   "date": "2026-12-16",
   "links": [],
@@ -908,6 +966,41 @@ var DISTRICTS = ["全部","左營區","苓雅區","前鎮區","三民區","楠�
 var STORAGE_KEY = "kaohsiung-restaurant-book-v1";
 var state = loadState();
 var currentTab = "全部";
+var currentCategory = "全部"; /* 分類切換：全部／正餐／咖啡甜點，地圖與清單同步篩選 */
+
+/* 分類欄位 category："正餐" | "咖啡甜點"，新增店家務必填。
+   歸類規則：早午餐歸正餐；咖啡廳、甜點、飲料、麵包歸咖啡甜點；判斷不了歸正餐。
+   沒填 category 時依 type 推斷（早午餐優先），再判斷不了就歸正餐。 */
+function categoryOf(r){
+  if(r.category === "正餐" || r.category === "咖啡甜點") return r.category;
+  var t = r.type || "";
+  if(t.indexOf("早午餐") !== -1) return "正餐";
+  if(/咖啡|甜點|甜湯|茶飲|飲料|麵包|白糖粿|圓仔|蛋糕|冰品|豆花|手搖/.test(t)) return "咖啡甜點";
+  return "正餐";
+}
+function inCategory(r){
+  return currentCategory === "全部" || categoryOf(r) === currentCategory;
+}
+function updateCategoryChips(){
+  Array.prototype.forEach.call(document.querySelectorAll("#mapCats .cat-chip"), function(btn){
+    var cat = btn.getAttribute("data-cat");
+    btn.setAttribute("aria-pressed", cat === currentCategory ? "true" : "false");
+    var n = DATA.filter(function(r){
+      return r.group === "主表" && !isKicked(r) && (cat === "全部" || categoryOf(r) === cat);
+    }).length;
+    var span = btn.querySelector("[data-cat-count]");
+    if(span) span.textContent = String(n);
+  });
+}
+function initCategoryChips(){
+  Array.prototype.forEach.call(document.querySelectorAll("#mapCats .cat-chip"), function(btn){
+    btn.addEventListener("click", function(){
+      currentCategory = btn.getAttribute("data-cat");
+      if(mapSelected && byId(mapSelected) && !inCategory(byId(mapSelected))) mapSelected = null;
+      render();
+    });
+  });
+}
 
 function loadState(){
   try{
@@ -950,8 +1043,8 @@ function esc(s){
 function buildTabs(){
   var nav = document.getElementById("tabs");
   nav.innerHTML = DISTRICTS.map(function(d){
-    var n = d === "全部" ? DATA.filter(function(r){return r.group==="主表" && !isKicked(r);}).length
-      : DATA.filter(function(r){return r.group==="主表" && r.district===d && !isKicked(r);}).length;
+    var n = d === "全部" ? DATA.filter(function(r){return r.group==="主表" && !isKicked(r) && inCategory(r);}).length
+      : DATA.filter(function(r){return r.group==="主表" && r.district===d && !isKicked(r) && inCategory(r);}).length;
     return '<button type="button" class="tab'+(d===currentTab?" active":"")+'" data-tab="'+esc(d)+'">'+esc(d.replace("區",""))+' '+n+'</button>';
   }).join("");
   Array.prototype.forEach.call(nav.querySelectorAll(".tab"), function(btn){
@@ -1019,6 +1112,7 @@ function cardHtml(r){
     + '<div class="card-head"><h3>'+esc(r.name)+'</h3></div>'
     + '<div class="badges">'
     +   '<span class="badge">'+esc(r.district)+'</span>'
+    +   '<span class="badge '+(categoryOf(r)==="咖啡甜點"?"cat-cafe":"cat-meal")+'">'+esc(categoryOf(r))+'</span>'
     +   '<span class="badge type">'+esc(r.type)+'</span>'
     +   (st.eaten ? '<span class="badge done">✓ 吃過了</span>' : '')
     + '</div>'
@@ -1042,13 +1136,15 @@ function cardHtml(r){
 
 function matches(r, q, onlyUneaten){
   if(isKicked(r)) return false;
+  if(!inCategory(r)) return false;
   if(onlyUneaten && entry(r).eaten) return false;
-  if(q && (r.name + r.type + r.note + r.district).toLowerCase().indexOf(q) === -1) return false;
+  if(q && (r.name + r.type + categoryOf(r) + r.note + r.district).toLowerCase().indexOf(q) === -1) return false;
   return true;
 }
 
 function render(){
   buildTabs();
+  updateCategoryChips();
   var q = document.getElementById("search").value.trim().toLowerCase();
   var onlyUneaten = document.getElementById("onlyUneaten").checked;
   var sortMode = document.getElementById("sortMode").value;
@@ -1334,10 +1430,11 @@ function applyMapVB(){
 function renderMap(){
   if(!pinPos) computePinPos();
   var svg = document.getElementById("shopMap");
-  var onMap = DATA.filter(function(r){ return COORDS[r.name] && !isKicked(r); });
-  var unknown = DATA.filter(function(r){ return !COORDS[r.name] && !isKicked(r); });
+  var onMap = DATA.filter(function(r){ return COORDS[r.name] && !isKicked(r) && inCategory(r); });
+  var unknown = DATA.filter(function(r){ return !COORDS[r.name] && !isKicked(r) && inCategory(r); });
   if(mapSelected && !byId(mapSelected)) mapSelected = null;
   if(mapSelected && isKicked(byId(mapSelected))) mapSelected = null;
+  if(mapSelected && !inCategory(byId(mapSelected))) mapSelected = null;
 
   var html = mapBasemap();
   /* 選中的標記最後畫，確保在最上層 */
@@ -1348,11 +1445,12 @@ function renderMap(){
     var c = COORDS[r.name], p = pinPos[r.id], st = entry(r);
     var approx = c.precision === "area" || c.precision === "place";
     var sel = r.id === mapSelected;
-    html += '<g class="pin" data-pin="'+esc(r.id)+'" tabindex="0" role="button" aria-label="'+esc(r.name)+'，'+esc(r.district)+'，'+(st.eaten?"吃過了":"待吃")+'">'
+    html += '<g class="pin" data-pin="'+esc(r.id)+'" tabindex="0" role="button" aria-label="'+esc(r.name)+'，'+esc(r.district)+'，'+esc(categoryOf(r))+'，'+(st.eaten?"吃過了":"待吃")+'">'
       + '<circle class="pin-hit" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="23"/>'
       + (approx ? '<circle class="pin-approx" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="19.5"/>' : '')
       + (sel ? '<circle class="pin-sel" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="23"/>' : '')
-      + '<circle class="pin-dot '+(st.eaten?"done":"todo")+'" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="14"/>'
+      + (st.eaten ? '<circle class="pin-done-ring" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="17.5"/>' : '')
+      + '<circle class="pin-dot '+(categoryOf(r)==="咖啡甜點"?"cafe":"meal")+'" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="14"/>'
       + (st.eaten
           ? '<text class="pin-check" x="'+p.x.toFixed(1)+'" y="'+(p.y+5.5).toFixed(1)+'">✓</text>'
           : '<circle class="pin-core" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="4.8"/>')
@@ -1362,7 +1460,8 @@ function renderMap(){
   applyMapVB();
 
   document.getElementById("mapCount").textContent =
-    onMap.length + " 家標在地圖上" + (unknown.length ? "・" + unknown.length + " 家位置待確認" : "");
+    (currentCategory === "全部" ? "" : currentCategory + "・")
+    + onMap.length + " 家標在地圖上" + (unknown.length ? "・" + unknown.length + " 家位置待確認" : "");
 
   Array.prototype.forEach.call(svg.querySelectorAll("[data-pin]"), function(g){
     g.addEventListener("click", function(){
@@ -1387,7 +1486,7 @@ function renderMap(){
     var r = byId(mapSelected), st2 = entry(r), c2 = COORDS[r.name];
     var approx2 = c2 && (c2.precision === "area" || c2.precision === "place");
     info.innerHTML = '<span class="mi-name">'+esc(r.name)+'</span> '
-      + '<span class="mi-meta">'+esc(r.district)+'・'+esc(r.type)
+      + '<span class="mi-meta">'+esc(r.district)+'・'+esc(categoryOf(r))+'・'+esc(r.type)
       + (st2.eaten ? '・✓ 吃過了' : '・待吃')
       + (st2.rating ? '・個人評分 '+st2.rating+' 星' : '')
       + (approx2 ? '・位置近似' : '')+'</span>'
@@ -1417,6 +1516,7 @@ function renderMap(){
 function jumpToCard(id){
   /* 先解除可能擋住卡片的篩選，確保跳得到 */
   currentTab = "全部";
+  if(byId(id) && !inCategory(byId(id))) currentCategory = "全部";
   document.getElementById("search").value = "";
   document.getElementById("onlyUneaten").checked = false;
   mapSelected = id;
@@ -1516,6 +1616,7 @@ DATA.forEach(function(r){ entry(r); }); /* 把舊版以 id 為鍵的進度搬到
 saveState();
 buildTabs();
 initMap();
+initCategoryChips();
 render();
 
 /* 回到地圖：地圖捲出畫面上方後才顯示浮動按鈕 */
