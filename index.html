@@ -261,6 +261,14 @@ h2.district .count{color:var(--muted);font-size:.9rem;font-weight:400;white-spac
 .empty{text-align:center;color:var(--muted);padding:44px 12px;font-size:1.02rem}
 footer{margin-top:38px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.88rem}
 footer p{margin:.45em 0}
+.more-notes{margin-top:10px}
+.more-notes summary{
+  cursor:pointer;min-height:44px;display:flex;align-items:center;
+  font-weight:700;color:var(--accent);list-style:none;-webkit-tap-highlight-color:transparent;
+}
+.more-notes summary::-webkit-details-marker{display:none}
+.more-notes summary::after{content:"▸";margin-left:8px;font-size:.9em}
+.more-notes[open] summary::after{content:"▾"}
 .clear-btn{
   margin-top:14px;border:1px solid var(--line);background:transparent;color:var(--muted);
   border-radius:99px;padding:9px 16px;min-height:42px;font-size:.92rem;cursor:pointer;font-family:inherit;
@@ -415,13 +423,15 @@ body:has(.toast:not([hidden])) .back-to-map{
   <main id="list"></main>
 
   <footer>
-    <p><strong>資料來源與涵蓋限制</strong></p>
-    <p>這本小書整理自 Instagram 收藏與朋友轉傳的貼文。收藏總數顯示 400 筆，實際取得並掃描 289 筆，其餘 111 筆未能取得檢查；朋友轉傳部分已於 2026-12-23 把全部對話逐一打開確認，是吃的就加進來，當天新增 133 家，全書共 164 家（正餐 146、咖啡甜點 18）。同一家被轉傳多次只留一家；合集貼文裡的高雄店家逐家拆開收錄。</p>
-    <p>縮圖只放食物畫面、不要有人，優先用 Google 地圖照片：164 家中 150 家是 Google 地圖照片（標「Google 地圖照片」，其中 Porto Brezza 海洋微風為建築外觀夕陽照）；11 家在 Google 地圖抓不到合適照片，保留對應 IG 貼文封面裁切（標「合集貼文縮圖」的幾家來自同一篇合集貼文）；和好珈琲店為本店食記照片（標「食記照片」）；2 家為網路食物照片。點縮圖可開原 IG 貼文（無 IG 連結的店點縮圖不會跳轉），164 家全部有照片。</p>
-    <p>價格、公休日、營業時間等為 IG 貼文裡的資訊，未即時查證，出發前建議再確認。打勾、評分與筆記保存在開啟連結的這台裝置瀏覽器裡，每個人看到的進度互不影響，換裝置或清除瀏覽資料後會歸零。</p>
-    <p>離線小提示：第一次用網路打開後，把這頁「加入主畫面」，之後沒網路時多半也能從主畫面打開這本小書（清單、縮圖、打勾和筆記都在這台裝置上）；若打不開，連上網路重新整理一次就好。</p>
-    <p>評 3 顆星（含）以下的店會直接從小書移除，不再出現在清單裡。</p>
-    <p>地圖是依店家座標投影的簡化示意圖（海岸線與愛河僅供看方位，虛線行政區界依公開行政區邊界資料簡化描繪），164 家都有座標，市場與夜市攤位標在市場／夜市位置。彌陀、阿蓮、美濃三區離市區較遠，放在地圖左側海面的「遠區示意放大」框裡（相對方位示意，非真比例），點上方「遠區・彌陀阿蓮美濃」可放大看。實際位置與路線請以導航為準。分類切換（全部／正餐／咖啡甜點）會同時篩選地圖標記與下方清單：早午餐歸正餐，咖啡廳、甜點、飲料、麵包歸咖啡甜點。</p>
+    <p>打勾、評分與筆記保存在這台裝置上，每個人進度各自一份；評 3 顆星（含）以下的店會直接從小書移除。</p>
+    <details class="more-notes">
+      <summary>更多說明</summary>
+      <p>這本小書整理自 Instagram 收藏與朋友轉傳的貼文。收藏總數顯示 400 筆，實際取得並掃描 289 筆，其餘 111 筆未能取得檢查；朋友轉傳部分已於 2026-12-23 把全部對話逐一打開確認，是吃的就加進來，當天新增 133 家，全書共 164 家（正餐 146、咖啡甜點 18）。同一家被轉傳多次只留一家；合集貼文裡的高雄店家逐家拆開收錄。</p>
+      <p>縮圖只放食物畫面、不要有人，優先用 Google 地圖照片：164 家中 150 家是 Google 地圖照片（標「Google 地圖照片」，其中 Porto Brezza 海洋微風為建築外觀夕陽照）；11 家在 Google 地圖抓不到合適照片，保留對應 IG 貼文封面裁切（標「合集貼文縮圖」的幾家來自同一篇合集貼文）；和好珈琲店為本店食記照片（標「食記照片」）；2 家為網路食物照片。點縮圖可開原 IG 貼文（無 IG 連結的店點縮圖不會跳轉），164 家全部有照片。</p>
+      <p>價格、公休日、營業時間等為 IG 貼文裡的資訊，未即時查證，出發前建議再確認。打勾、評分與筆記保存在開啟連結的這台裝置瀏覽器裡，每個人看到的進度互不影響，換裝置或清除瀏覽資料後會歸零。</p>
+      <p>離線小提示：第一次用網路打開後，把這頁「加入主畫面」，之後沒網路時多半也能從主畫面打開這本小書（清單、縮圖、打勾和筆記都在這台裝置上）；若打不開，連上網路重新整理一次就好。</p>
+      <p>地圖是依店家座標投影的簡化示意圖（海岸線與愛河僅供看方位，虛線行政區界依公開行政區邊界資料簡化描繪），164 家都有座標，市場與夜市攤位標在市場／夜市位置。彌陀、阿蓮、美濃三區離市區較遠，放在地圖左側海面的「遠區示意放大」框裡（相對方位示意，非真比例），點上方「遠區・彌陀阿蓮美濃」可放大看。實際位置與路線請以導航為準。分類切換（全部／正餐／咖啡甜點）會同時篩選地圖標記與下方清單：早午餐歸正餐，咖啡廳、甜點、飲料、麵包歸咖啡甜點。</p>
+    </details>
     <p class="removed-box" id="removedBox" hidden>已移除 <span id="removedCount">0</span> 家（評 3 顆星以下）。<button class="clear-btn" id="restoreRemoved" type="button" style="margin-top:0">全部加回來</button></p>
     <button class="clear-btn" id="clearAll" type="button">清除所有打勾、評分與筆記</button>
   </footer>
@@ -3031,9 +3041,12 @@ function cardHtml(r){
   var st = entry(r);
   var links = r.links.length
     ? r.links.map(function(u,i){
-        return '<a class="ig-btn" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">看 IG 貼文'+(r.links.length>1 ? " "+(i+1) : "")+' ↗</a>';
+        var label = u.indexOf("threads.com") !== -1 || u.indexOf("threads.net") !== -1
+          ? "看 Threads 貼文"
+          : u.indexOf("instagram.com") !== -1 ? "看 IG 貼文" : "看原貼文";
+        return '<a class="ig-btn" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+label+(r.links.length>1 ? " "+(i+1) : "")+' ↗</a>';
       }).join("")
-    : '<span class="no-link">（無 IG 連結）</span>';
+    : '<span class="no-link">（無原貼文連結）</span>';
   var rating = st.rating;
   var stars = "";
   for(var i=1;i<=5;i++){
@@ -3056,7 +3069,7 @@ function cardHtml(r){
     var img = '<img src="'+esc(thumb.src)+'" alt="'+esc(alt)+'" loading="lazy" decoding="async" width="600" height="800">'
       + (thumb.shared ? '<span class="thumb-tag">合集貼文縮圖</span>' : thumb.google ? '<span class="thumb-tag">Google 地圖照片</span>' : thumb.web ? '<span class="thumb-tag">食記照片</span>' : '');
     thumbHtml = r.links.length
-      ? '<a class="thumb" href="'+esc(r.links[0])+'" target="_blank" rel="noopener noreferrer" aria-label="看'+esc(r.name)+'的 IG 貼文">'+img+'</a>'
+      ? '<a class="thumb" href="'+esc(r.links[0])+'" target="_blank" rel="noopener noreferrer" aria-label="看'+esc(r.name)+'的原貼文">'+img+'</a>'
       : '<div class="thumb">'+img+'</div>';
   }else{
     thumbHtml = '<div class="thumb thumb-empty" role="img" aria-label="無照片">'
