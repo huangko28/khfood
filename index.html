@@ -19,6 +19,7 @@
   --bg:#fbf4e8; --bg2:#f6e8d2; --card:#fffdf8; --ink:#33261a; --muted:#8a7460;
   --line:#ecdcc4; --accent:#c4502b; --accent-soft:#fbe3d6; --gold:#d99a3d;
   --green:#3e7d4e; --green-soft:#e2efdf; --chip:#fff6e9; --cafe:#96477f; --cafe-soft:#f6e3f0; --shadow:0 2px 10px rgba(120,72,20,.10);
+  --loc:#2f80ed; --loc-deep:#1b6ac9;
 }
 @media (prefers-color-scheme: dark){
   :root{
@@ -152,6 +153,42 @@ h1{font-size:1.9rem;margin:.1em 0 .15em;letter-spacing:.04em}
 .map-legend .dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
 .map-legend .dot.meal{background:var(--accent)}
 .map-legend .dot.cafe{background:var(--cafe)}
+.map-legend .dot.loc{background:var(--loc)}
+.map-locate{
+  position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:7px;
+  min-height:44px;border-radius:99px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);padding:10px 16px;
+  font-size:.95rem;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:var(--shadow);
+  -webkit-tap-highlight-color:transparent;
+}
+.map-locate svg{width:18px;height:18px;flex:0 0 auto;stroke:var(--loc);fill:none;stroke-width:2;stroke-linecap:round}
+.map-locate.active{background:var(--loc-deep);border-color:var(--loc-deep);color:#fff}
+.map-locate.active svg{stroke:#fff}
+.map-locate.locating{opacity:.75}
+.map-locate:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.locate-status{
+  margin-top:10px;font-size:.92rem;color:var(--muted);
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;
+}
+.locate-status[hidden]{display:none}
+.locate-status.error{color:var(--accent)}
+.loc-stop{
+  border:1px solid var(--line);background:var(--chip);color:var(--ink);
+  border-radius:99px;padding:6px 14px;min-height:40px;font-size:.9rem;font-weight:600;cursor:pointer;font-family:inherit;
+}
+.loc-acc{fill:rgba(47,128,237,.15);stroke:rgba(47,128,237,.35);stroke-width:1.5}
+.loc-pulse{
+  fill:none;stroke:var(--loc);stroke-width:2.5;opacity:.7;pointer-events:none;
+  transform-box:fill-box;transform-origin:center;animation:loc-pulse 2s ease-out infinite;
+}
+@keyframes loc-pulse{
+  0%{transform:scale(.55);opacity:.75}
+  70%{transform:scale(1.9);opacity:0}
+  100%{transform:scale(1.9);opacity:0}
+}
+.loc-dot{fill:var(--loc);stroke:#fff;stroke-width:3}
+.loc-core{fill:#fff}
+@media (prefers-reduced-motion: reduce){.loc-pulse{animation:none;opacity:0}}
 .map-legend .dot.done-ring{
   display:inline-flex;align-items:center;justify-content:center;
   width:16px;height:16px;background:transparent;border:3px solid var(--green);
@@ -408,10 +445,16 @@ body:has(.toast:not([hidden])) .back-to-map{
         <button type="button" id="mapZoomOut" aria-label="地圖縮小">－</button>
         <button type="button" id="mapZoomReset" aria-label="地圖回到全部範圍">⌂</button>
       </div>
+      <button type="button" class="map-locate" id="mapLocate" aria-pressed="false" aria-label="顯示我的即時位置">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg>
+        <span id="mapLocateText">我的位置</span>
+      </button>
     </div>
+    <div class="locate-status" id="locateStatus" role="status" aria-live="polite" hidden></div>
     <div class="map-legend">
       <span><span class="dot meal"></span>正餐</span>
       <span><span class="dot cafe"></span>咖啡甜點</span>
+      <span><span class="dot loc"></span>我的位置</span>
       <span><span class="dot done-ring">✓</span>吃過了</span>
       <span><span class="bound"></span>行政區界</span>
       <span>可拖曳、雙指縮放；點標記看店名，再點一次跳到卡片</span>
@@ -444,7 +487,7 @@ body:has(.toast:not([hidden])) .back-to-map{
       <p>縮圖只放食物畫面、不要有人，優先用 Google 地圖照片：164 家中 150 家是 Google 地圖照片（標「Google 地圖照片」，其中 Porto Brezza 海洋微風為建築外觀夕陽照）；11 家在 Google 地圖抓不到合適照片，保留對應 IG 貼文封面裁切（標「合集貼文縮圖」的幾家來自同一篇合集貼文）；和好珈琲店為本店食記照片（標「食記照片」）；2 家為網路食物照片。點縮圖可開原 IG 貼文（無 IG 連結的店點縮圖不會跳轉），164 家全部有照片。</p>
       <p>價格、公休日、營業時間等為 IG 貼文裡的資訊，未即時查證，出發前建議再確認。打勾、評分與筆記保存在開啟連結的這台裝置瀏覽器裡，每個人看到的進度互不影響，換裝置或清除瀏覽資料後會歸零。</p>
       <p>離線小提示：第一次用網路打開後，把這頁「加入主畫面」，之後沒網路時多半也能從主畫面打開這本小書（清單、縮圖、打勾和筆記都在這台裝置上）；若打不開，連上網路重新整理一次就好。</p>
-      <p>地圖是依店家座標投影的簡化示意圖（海岸線與愛河僅供看方位，虛線行政區界依公開行政區邊界資料簡化描繪），164 家都有座標，市場與夜市攤位標在市場／夜市位置。彌陀、阿蓮、美濃三區離市區較遠，放在地圖左側海面的「遠區示意放大」框裡（相對方位示意，非真比例），點上方「遠區・彌陀阿蓮美濃」可放大看。實際位置與路線請以導航為準。分類切換（全部／正餐／咖啡甜點）會同時篩選地圖標記與下方清單：早午餐歸正餐，咖啡廳、甜點、飲料、麵包歸咖啡甜點。</p>
+      <p>地圖是依店家座標投影的簡化示意圖（海岸線與愛河僅供看方位，虛線行政區界依公開行政區邊界資料簡化描繪），164 家都有座標，市場與夜市攤位標在市場／夜市位置。彌陀、阿蓮、美濃三區離市區較遠，放在地圖左側海面的「遠區示意放大」框裡（相對方位示意，非真比例），點上方「遠區・彌陀阿蓮美濃」可放大看。實際位置與路線請以導航為準。分類切換（全部／正餐／咖啡甜點）會同時篩選地圖標記與下方清單：早午餐歸正餐，咖啡廳、甜點、飲料、麵包歸咖啡甜點。點地圖左下的「我的位置」會即時顯示你的藍色定位點並跟隨置中（拖曳或縮放地圖會暫停跟隨，再點一次「我的位置」重新跟隨）；定位只在這台裝置上顯示，不會上傳或儲存，若在 LINE 裡定位失敗，請改用手機預設瀏覽器開啟。</p>
     </details>
     <details class="removed-notes">
       <summary>已移除店家（<span id="removedTotal">5</span> 家）</summary>
@@ -3450,6 +3493,174 @@ function applyMapVB(){
     mapVB.x.toFixed(1)+" "+mapVB.y.toFixed(1)+" "+mapVB.w.toFixed(1)+" "+mapVB.w.toFixed(1));
 }
 
+/* ===== 即時定位：點「我的位置」才請求，watchPosition 即時更新藍點 =====
+   位置只在這台裝置的地圖上顯示，不上傳、不儲存（不寫入 localStorage）。 */
+var locWatchId = null;   /* watchPosition 的 id，null = 未定位 */
+var locFollow = false;   /* 是否跟隨置中（拖曳/縮放地圖會暫停） */
+var locHasFix = false;   /* 是否已拿到至少一次位置 */
+var myPos = null;        /* {x,y,accR,inside,inset} 投影後的位置 */
+var locStatusKey = "";   /* 避免每次更新都重建狀態列 */
+
+/* 遠區三區的概略經緯度範圍與示意框位置（與 FAR_PIN 的框一致） */
+var FAR_LOC = [
+  {name:"彌陀區", lon:[120.19,120.28], lat:[22.76,22.84], box:[16,48,92,132]},
+  {name:"阿蓮區", lon:[120.29,120.37], lat:[22.83,22.91], box:[18,154,92,236]},
+  {name:"美濃區", lon:[120.50,120.63], lat:[22.84,22.96], box:[18,258,92,342]}
+];
+function locPoint(lat, lon, accuracy){
+  for(var i=0;i<FAR_LOC.length;i++){
+    var f = FAR_LOC[i];
+    if(lon>=f.lon[0] && lon<=f.lon[1] && lat>=f.lat[0] && lat<=f.lat[1]){
+      return {
+        x: f.box[0] + (lon-f.lon[0])/(f.lon[1]-f.lon[0])*(f.box[2]-f.box[0]),
+        y: f.box[3] - (lat-f.lat[0])/(f.lat[1]-f.lat[0])*(f.box[3]-f.box[1]),
+        accR: 18, inside:true, inset:f.name
+      };
+    }
+  }
+  var x = projX(lon), y = projY(lat);
+  /* 精度圈：1 公尺約 0.035 個地圖單位（projX 每經度 3600 單位≈102 公里） */
+  var accR = Math.max(14, Math.min(130, (accuracy||0)*0.035));
+  return {x:x, y:y, accR:accR, inside:(x>=-30 && x<=630 && y>=-30 && y<=630), inset:null};
+}
+function myLocSvg(){
+  if(!myPos || !myPos.inside) return "";
+  return '<g id="myLoc" pointer-events="none" aria-hidden="true">'
+    + '<circle class="loc-acc" cx="'+myPos.x.toFixed(1)+'" cy="'+myPos.y.toFixed(1)+'" r="'+myPos.accR.toFixed(1)+'"/>'
+    + '<circle class="loc-pulse" cx="'+myPos.x.toFixed(1)+'" cy="'+myPos.y.toFixed(1)+'" r="11"/>'
+    + '<circle class="loc-dot" cx="'+myPos.x.toFixed(1)+'" cy="'+myPos.y.toFixed(1)+'" r="9.5"/>'
+    + '<circle class="loc-core" cx="'+myPos.x.toFixed(1)+'" cy="'+myPos.y.toFixed(1)+'" r="3.4"/>'
+    + '</g>';
+}
+/* 位置更新時只挪藍點，不重畫整張地圖；藍點不在 DOM 上（剛進/出範圍）才重畫 */
+function drawMyLocation(){
+  var g = document.getElementById("myLoc");
+  if(myPos && myPos.inside){
+    if(!g){ renderMap(); return; }
+    Array.prototype.forEach.call(g.querySelectorAll("circle"), function(c){
+      c.setAttribute("cx", myPos.x.toFixed(1));
+      c.setAttribute("cy", myPos.y.toFixed(1));
+    });
+    g.querySelector(".loc-acc").setAttribute("r", myPos.accR.toFixed(1));
+  }else if(g){
+    g.parentNode.removeChild(g);
+  }
+}
+function centerOnMe(zoomIn){
+  if(!myPos || !myPos.inside) return;
+  if(zoomIn) mapVB.w = Math.min(mapVB.w, myPos.inset ? 385 : 300);
+  mapVB.x = myPos.x - mapVB.w/2;
+  mapVB.y = myPos.y - mapVB.w/2;
+  applyMapVB();
+}
+function refreshLocBtn(){
+  var btn = document.getElementById("mapLocate");
+  var txt = document.getElementById("mapLocateText");
+  if(!btn || !txt) return;
+  var active = locWatchId !== null;
+  btn.classList.toggle("active", active && locFollow && locHasFix);
+  btn.classList.toggle("locating", active && !locHasFix);
+  btn.setAttribute("aria-pressed", (active && locFollow) ? "true" : "false");
+  txt.textContent = !active ? "我的位置"
+    : !locHasFix ? "定位中…"
+    : locFollow ? "跟隨中" : "我的位置";
+  btn.setAttribute("aria-label", !active ? "顯示我的即時位置"
+    : locFollow ? "正在跟隨我的位置，拖曳地圖可暫停跟隨"
+    : "回到我的位置並跟隨");
+}
+function setLocStatus(key, html, isError){
+  if(key === locStatusKey) return;
+  locStatusKey = key;
+  var box = document.getElementById("locateStatus");
+  if(!box) return;
+  if(!html){ box.hidden = true; box.innerHTML = ""; box.classList.remove("error"); return; }
+  box.hidden = false;
+  box.classList.toggle("error", !!isError);
+  box.innerHTML = html;
+  var stop = document.getElementById("locStop");
+  if(stop) stop.addEventListener("click", stopLocate);
+}
+function locActiveStatus(){
+  var msg;
+  if(!myPos || !myPos.inside)
+    msg = "你目前在地圖範圍外，藍點先不顯示；回到高雄市區附近會自動出現。";
+  else if(myPos.inset)
+    msg = "你在" + myPos.inset + "一帶，藍點標在左側遠區示意框裡，會即時更新。";
+  else
+    msg = "藍點是你的位置，會即時更新" + (locFollow ? "並跟隨置中；拖曳地圖可暫停跟隨。" : "。");
+  setLocStatus("active:" + (myPos ? (myPos.inside ? (myPos.inset||"in") : "out") : "?") + ":" + locFollow,
+    "<span>" + msg + "位置只顯示在這台裝置上，不會上傳或儲存。</span>"
+    + '<button type="button" class="loc-stop" id="locStop">停止定位</button>');
+}
+function stopLocate(){
+  if(locWatchId !== null && navigator.geolocation) navigator.geolocation.clearWatch(locWatchId);
+  locWatchId = null;
+  locFollow = false;
+  locHasFix = false;
+  myPos = null;
+  drawMyLocation();
+  setLocStatus("idle", "");
+  refreshLocBtn();
+}
+function locError(err){
+  if(locHasFix){
+    /* 已有位置時多半是訊號暫時中斷，繼續 watch，藍點停在最後位置 */
+    setLocStatus("stale",
+      "<span>定位訊號暫時中斷，藍點停在最後位置，恢復後會自動更新。</span>"
+      + '<button type="button" class="loc-stop" id="locStop">停止定位</button>');
+    return;
+  }
+  var why = !err ? "定位失敗"
+    : err.code === 1 ? "定位權限被拒絕，請允許這個網站使用位置"
+    : err.code === 3 ? "定位逾時，抓不到位置"
+    : "目前抓不到位置";
+  stopLocate();
+  setLocStatus("error",
+    "<span>" + why + "。若你是在 LINE 裡打開這個連結，LINE 常會擋定位，請改用手機預設瀏覽器（Safari／Chrome）開啟再試一次。</span>",
+    true);
+}
+function startLocate(){
+  if(!navigator.geolocation || !window.isSecureContext){
+    setLocStatus("error",
+      "<span>這個瀏覽器不支援定位，或目前不是安全連線。若你是在 LINE 裡打開這個連結，請改用手機預設瀏覽器（Safari／Chrome）開啟再試一次。</span>",
+      true);
+    return;
+  }
+  locFollow = true;
+  locHasFix = false;
+  setLocStatus("locating", "<span>正在定位…位置只顯示在這台裝置上，不會上傳或儲存。</span>");
+  locWatchId = navigator.geolocation.watchPosition(function(pos){
+    var first = !locHasFix;
+    locHasFix = true;
+    myPos = locPoint(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy);
+    if(locFollow) centerOnMe(first);
+    drawMyLocation();
+    locActiveStatus();
+    refreshLocBtn();
+  }, locError, {enableHighAccuracy:true, maximumAge:5000, timeout:20000});
+  refreshLocBtn();
+}
+function pauseLocFollow(){
+  if(locWatchId !== null && locFollow){
+    locFollow = false;
+    refreshLocBtn();
+    if(locHasFix) locActiveStatus();
+  }
+}
+function initLocate(){
+  var btn = document.getElementById("mapLocate");
+  if(!btn) return;
+  btn.addEventListener("click", function(){
+    if(locWatchId === null){ startLocate(); return; }
+    /* 已在定位：重新置中並跟隨 */
+    locFollow = true;
+    centerOnMe(true);
+    refreshLocBtn();
+    if(locHasFix) locActiveStatus();
+  });
+  refreshLocBtn();
+}
+
 function renderMap(){
   if(!pinPos) computePinPos();
   var svg = document.getElementById("shopMap");
@@ -3479,6 +3690,7 @@ function renderMap(){
           : '<circle class="pin-core" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="3.2"/>')
       + '</g>';
   });
+  html += myLocSvg(); /* 我的位置藍點畫在所有標記最上層 */
   svg.innerHTML = html;
   applyMapVB();
 
@@ -3556,6 +3768,7 @@ function initMap(){
   var svg = document.getElementById("shopMap");
   Array.prototype.forEach.call(document.querySelectorAll("#mapZones .zone-chip"), function(btn){
     btn.addEventListener("click", function(){
+      pauseLocFollow();
       var z = MAP_ZONES[btn.getAttribute("data-zone")];
       mapVB = {x:z.x, y:z.y, w:z.w};
       Array.prototype.forEach.call(document.querySelectorAll("#mapZones .zone-chip"), function(b){
@@ -3565,6 +3778,7 @@ function initMap(){
     });
   });
   function zoom(factor){
+    pauseLocFollow();
     var cx = mapVB.x + mapVB.w/2, cy = mapVB.y + mapVB.w/2;
     mapVB.w = Math.max(140, Math.min(MAP_W, mapVB.w*factor));
     mapVB.x = cx - mapVB.w/2;
@@ -3574,6 +3788,7 @@ function initMap(){
   document.getElementById("mapZoomIn").addEventListener("click", function(){ zoom(0.68); });
   document.getElementById("mapZoomOut").addEventListener("click", function(){ zoom(1.47); });
   document.getElementById("mapZoomReset").addEventListener("click", function(){
+    pauseLocFollow();
     mapVB = {x:0, y:0, w:600};
     Array.prototype.forEach.call(document.querySelectorAll("#mapZones .zone-chip"), function(b){
       b.setAttribute("aria-pressed", b.getAttribute("data-zone")==="all" ? "true" : "false");
@@ -3610,9 +3825,10 @@ function initMap(){
       }
       lastDist = dist;
       mapDragMoved = true;
+      pauseLocFollow();
       applyMapVB();
     }else if(ids.length === 1){
-      if(Math.hypot(ev.clientX-startX, ev.clientY-startY) > 6) mapDragMoved = true;
+      if(Math.hypot(ev.clientX-startX, ev.clientY-startY) > 6){ mapDragMoved = true; pauseLocFollow(); }
       if(mapDragMoved){
         mapVB.x -= (ev.clientX - prev.x) * scale;
         mapVB.y -= (ev.clientY - prev.y) * scale;
@@ -3639,6 +3855,7 @@ DATA.forEach(function(r){ entry(r); }); /* 把舊版以 id 為鍵的進度搬到
 saveState();
 buildTabs();
 initMap();
+initLocate();
 initCategoryChips();
 render();
 
