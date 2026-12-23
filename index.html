@@ -126,6 +126,12 @@ h2.district .count{color:var(--muted);font-size:.9rem;font-weight:400;white-spac
 .badge.cat-cafe{background:var(--cafe-soft);color:var(--cafe)}
 .badge.done{background:var(--green-soft);color:var(--green)}
 .meta{color:var(--muted);font-size:.88rem;margin-top:9px}
+.dist-line{
+  display:inline-block;margin:10px 0 0;padding:5px 12px;border-radius:99px;
+  background:var(--green-soft);color:var(--green);font-size:.92rem;font-weight:600;
+}
+.dist-line strong{font-weight:800}
+.dist-line .est{font-weight:500;opacity:.85;font-size:.86em}
 .note-text{margin:8px 0 0;font-size:.97rem}
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
 .eat-btn{
@@ -275,6 +281,7 @@ footer p{margin:.45em 0}
       <select class="sort-select" id="sortMode" aria-label="排序方式">
         <option value="default" selected>預設（依行政區）</option>
         <option value="rating">依評分排序（高到低）</option>
+        <option value="distance">依距離排序（近到遠）</option>
       </select>
     </div>
   </div>
@@ -289,7 +296,8 @@ footer p{margin:.45em 0}
       <p>縮圖只放食物畫面、不要有人，優先用 Google 地圖照片：164 家中 150 家是 Google 地圖照片（標「Google 地圖照片」，其中 Porto Brezza 海洋微風為建築外觀夕陽照）；11 家在 Google 地圖抓不到合適照片，保留對應 IG 貼文封面裁切（標「合集貼文縮圖」的幾家來自同一篇合集貼文）；和好珈琲店為本店食記照片（標「食記照片」）；2 家為網路食物照片。點縮圖可開原 IG 貼文（無 IG 連結的店點縮圖不會跳轉），164 家全部有照片。</p>
       <p>價格、公休日、營業時間等為 IG 貼文裡的資訊，未即時查證，出發前建議再確認。打勾、評分與筆記保存在開啟連結的這台裝置瀏覽器裡，每個人看到的進度互不影響，換裝置或清除瀏覽資料後會歸零。</p>
       <p>離線小提示：第一次用網路打開後，把這頁「加入主畫面」，之後沒網路時多半也能從主畫面打開這本小書（清單、縮圖、打勾和筆記都在這台裝置上）；若打不開，連上網路重新整理一次就好。</p>
-      <p>分類切換（全部／正餐／咖啡甜點）篩選下方清單：早午餐歸正餐，咖啡廳、甜點、飲料、麵包歸咖啡甜點。想看店家位置與路線，點卡片上的「Google 地圖」按鈕。</p>
+      <p>分類切換（全部／正餐／咖啡甜點）篩選下方清單：早午餐歸正餐，咖啡廳、甜點、飲料、麵包歸咖啡甜點。</p>
+      <p>每張卡片的距離以福山公園為起點估算：直線距離乘 1.3 估道路距離，再以市區均速約 30 km/h 估開車時間，所以只供參考；點卡片上的「Google 地圖」按鈕會開從福山公園出發的開車路線規劃，那裡看得到即時路況的實際時間。排序也可以選「依距離排序（近到遠）」。</p>
     </details>
     <details class="removed-notes">
       <summary>已移除店家（<span id="removedTotal">5</span> 家）</summary>
@@ -2632,170 +2640,170 @@ var THUMBS = {
 };
 /* 店家座標資料（2026-12-23 查證內嵌，以店名對應；precision: address=門牌級、place=店名/市場夜市近似）。頁面不顯示地圖，僅保留資料備用。 */
 var COORDS = {
- "APINARA（漢神巨蛋店）": {"lat": 22.67014, "lon": 120.30306, "precision": "address"},
- "謙稻鍋燒 sign in": {"lat": 22.67504, "lon": 120.3115, "precision": "address"},
- "放下麵子": {"lat": 22.66262, "lon": 120.30343, "precision": "address"},
- "和林拾麵": {"lat": 22.66082, "lon": 120.30529, "precision": "address"},
- "帕里巴黎 Buffet": {"lat": 22.665927, "lon": 120.303728, "precision": "address"},
- "咖啡麵包（捷運左營站，店名待確認）": {"lat": 22.68793, "lon": 120.30905, "precision": "address"},
- "The Baker's Kitchen Co.": {"lat": 22.63169, "lon": 120.31806, "precision": "address"},
- "蓁香茗茶": {"lat": 22.61657, "lon": 120.29841, "precision": "address"},
- "陳50年老店老牌白糖粿": {"lat": 22.61705, "lon": 120.29853, "precision": "address"},
- "阿婆意麵": {"lat": 22.62819, "lon": 120.32057, "precision": "address"},
- "鄧記家常牛肉麵": {"lat": 22.62587, "lon": 120.31287, "precision": "address"},
- "Lee & Daughters 李氏商行": {"lat": 22.61327, "lon": 120.31378, "precision": "address"},
- "Porto Brezza 海洋微風": {"lat": 22.60816, "lon": 120.29929, "precision": "address"},
- "SERENA全日餐廳（高雄日航酒店）": {"lat": 22.60991, "lon": 120.30504, "precision": "address"},
- "文璋陽春麵": {"lat": 22.60654, "lon": 120.31352, "precision": "address"},
- "Mumu Kitchen 烘烤燕麥": {"lat": 22.64559, "lon": 120.29783, "precision": "address"},
- "侯記鴨肉飯": {"lat": 22.63478, "lon": 120.29137, "precision": "address"},
- "花嶼茶樓": {"lat": 22.72835, "lon": 120.28996, "precision": "address"},
- "桑桔壽司": {"lat": 22.726437, "lon": 120.324706, "precision": "address"},
- "Humble cafe": {"lat": 22.66139, "lon": 120.2969, "precision": "address"},
- "三輪懷舊肉燥飯 文忠店": {"lat": 22.66508, "lon": 120.29977, "precision": "address"},
- "李家圓仔湯": {"lat": 22.62465, "lon": 120.28196, "precision": "address"},
- "BASSOTTO PIZZA 巴索托拿坡里披薩": {"lat": 22.62809, "lon": 120.31083, "precision": "address"},
- "曼菲斯牛排": {"lat": 22.724969, "lon": 120.326301, "precision": "address"},
- "菜包李小吃部": {"lat": 22.63411, "lon": 120.29219, "precision": "address"},
- "復興北外婆家－裕誠店": {"lat": 22.66082, "lon": 120.29441, "precision": "address"},
- "教父牛排": {"lat": 22.66285, "lon": 120.30216, "precision": "address"},
- "旭集": {"lat": 22.65672, "lon": 120.30653, "precision": "address"},
- "序．鍋燒": {"lat": 22.686694, "lon": 120.312034, "precision": "address"},
- "美濃八分飽海產店": {"lat": 22.896015, "lon": 120.543059, "precision": "address"},
- "和好珈琲店": {"lat": 22.64698, "lon": 120.3191, "precision": "address"},
- "DOWA．光島": {"lat": 22.61967, "lon": 120.29179, "precision": "place"},
- "19to1鮮選牛排專賣店": {"lat": 22.675215, "lon": 120.319306, "precision": "address"},
- "W.M咖哩專賣店": {"lat": 22.664847, "lon": 120.29533, "precision": "address"},
- "一碗質樸（高醫總店）": {"lat": 22.644146, "lon": 120.311279, "precision": "address"},
- "地一職人牛肉麵": {"lat": 22.65703, "lon": 120.30376, "precision": "address"},
- "MAGiC TOUCH 樂敘（夢時代店）": {"lat": 22.594696, "lon": 120.307121, "precision": "address"},
- "阿雪小吃部": {"lat": 22.620172, "lon": 120.271124, "precision": "address"},
- "胖嘟嘟の鬆餅": {"lat": 22.623496, "lon": 120.28459, "precision": "address"},
- "木易拉麵": {"lat": 22.641957, "lon": 120.351987, "precision": "address"},
- "花山二代目拉麵": {"lat": 22.662742, "lon": 120.303453, "precision": "address"},
- "日乃屋咖哩（漢神巨蛋店）": {"lat": 22.670033, "lon": 120.303043, "precision": "address"},
- "迷因炸雞 Meme Chk": {"lat": 22.658407, "lon": 120.305755, "precision": "address"},
- "藝廚炒燴飯麵": {"lat": 22.665627, "lon": 120.319374, "precision": "address"},
- "JAN's Table": {"lat": 22.663026, "lon": 120.306937, "precision": "address"},
- "佬吾炸雞（總店）": {"lat": 22.636658, "lon": 120.391787, "precision": "address"},
- "Tori+ 燒鳥專賣店": {"lat": 22.665076, "lon": 120.299792, "precision": "address"},
- "金品川味牛肉麵館": {"lat": 22.628408, "lon": 120.306013, "precision": "address"},
- "鋒勝豚王豬排亭": {"lat": 22.61485, "lon": 120.29338, "precision": "address"},
- "燈亮有·麵": {"lat": 22.624996, "lon": 120.301828, "precision": "address"},
- "Burger Bomb美式餐廳": {"lat": 22.66123, "lon": 120.309118, "precision": "address"},
- "手打蕎麥麵 二八": {"lat": 22.622085, "lon": 120.300345, "precision": "address"},
- "密特先生Mr. Meat漢堡排專賣": {"lat": 22.622983, "lon": 120.318145, "precision": "address"},
- "KATZ卡司韓義料理（文化中心店）": {"lat": 22.62299, "lon": 120.31824, "precision": "address"},
- "宜景園餐館北方麵食": {"lat": 22.627714, "lon": 120.34963, "precision": "address"},
- "春蘭刈包": {"lat": 22.62801, "lon": 120.30767, "precision": "address"},
- "大胖豬油拌麵": {"lat": 22.625899, "lon": 120.281221, "precision": "address"},
- "Dor,留手工義大利麵（巨蛋店）": {"lat": 22.673345, "lon": 120.29755, "precision": "address"},
- "STORY Restaurant 咖啡餐酒專門": {"lat": 22.639627, "lon": 120.35541, "precision": "address"},
- "鮮記螃蟹海產粥（八德林森店）": {"lat": 22.635484, "lon": 120.304874, "precision": "address"},
- "老潮派 台灣麵食館（明華店）": {"lat": 22.663033, "lon": 120.306815, "precision": "address"},
- "PASTAIO（高雄店）": {"lat": 22.670107, "lon": 120.300648, "precision": "address"},
- "GALAKO 旮旯子": {"lat": 22.602128, "lon": 120.306126, "precision": "address"},
- "瑞園食堂": {"lat": 22.623664, "lon": 120.285285, "precision": "address"},
- "究鶴餐館": {"lat": 22.65907, "lon": 120.30669, "precision": "address"},
- "暉雄辦事處": {"lat": 22.686609, "lon": 120.31721, "precision": "address"},
- "鴨點棧烤鴨港點專賣（明誠店）": {"lat": 22.660178, "lon": 120.313161, "precision": "address"},
- "這間串燒 This Skewers": {"lat": 22.61774, "lon": 120.29585, "precision": "address"},
- "天香茶行": {"lat": 22.686958, "lon": 120.313727, "precision": "address"},
- "米秝日式飯糰": {"lat": 22.681756, "lon": 120.322885, "precision": "address"},
- "綠川街上海生煎包": {"lat": 22.635238, "lon": 120.283011, "precision": "address"},
- "三日酵菠蘿專賣店": {"lat": 22.629839, "lon": 120.307998, "precision": "address"},
- "樋口飯糰": {"lat": 22.650066, "lon": 120.280936, "precision": "address"},
- "不凡水餃": {"lat": 22.658677, "lon": 120.295013, "precision": "address"},
- "豚豚厚切豬排": {"lat": 22.677561, "lon": 120.302789, "precision": "address"},
- "文記左營上海蘿蔔絲餅": {"lat": 22.69408, "lon": 120.299424, "precision": "address"},
- "魚樂陳鹽烤魚泰國蝦": {"lat": 22.718432, "lon": 120.292118, "precision": "address"},
- "梨不開你": {"lat": 22.666498, "lon": 120.299789, "precision": "place"},
- "柒壹喫堂": {"lat": 22.623212, "lon": 120.283871, "precision": "address"},
- "咕嚕咕嚕家成功店": {"lat": 22.618661, "lon": 120.296054, "precision": "address"},
- "Rom'antica Pizza羅馬披薩美術青海店": {"lat": 22.651079, "lon": 120.289028, "precision": "address"},
- "夯下去和牛燒肉放題高雄富國店": {"lat": 22.658467, "lon": 120.306385, "precision": "address"},
- "鹿邊燒肉至聖店": {"lat": 22.659443, "lon": 120.307384, "precision": "address"},
- "囍肉燥飯": {"lat": 22.640041, "lon": 120.287587, "precision": "address"},
- "好事餐廳 Hó-Sū": {"lat": 22.62541, "lon": 120.29124, "precision": "address"},
- "禹人部落串燒": {"lat": 22.645286, "lon": 120.342666, "precision": "address"},
- "禪燒肉高雄店": {"lat": 22.629938, "lon": 120.295807, "precision": "address"},
- "六姐傳統飯糰特製蛋餅專賣店": {"lat": 22.624351, "lon": 120.284428, "precision": "address"},
- "Bassotto Caffè巴索托咖啡館": {"lat": 22.625974, "lon": 120.316177, "precision": "address"},
- "SARU麵屋猿": {"lat": 22.653027, "lon": 120.308551, "precision": "address"},
- "玖八妻定食": {"lat": 22.67277, "lon": 120.311353, "precision": "place"},
- "及時樂漢堡中華店": {"lat": 22.654801, "lon": 120.292512, "precision": "address"},
- "肆意咖啡酒館": {"lat": 22.645031, "lon": 120.303298, "precision": "address"},
- "大港參貳牛排館鼎山店": {"lat": 22.654172, "lon": 120.319119, "precision": "address"},
- "快義點Presto Pasta": {"lat": 22.658812, "lon": 120.307174, "precision": "address"},
- "左營酸辣麵": {"lat": 22.690328, "lon": 120.294275, "precision": "address"},
- "好吃的麻醬麵": {"lat": 22.614104, "lon": 120.301984, "precision": "address"},
- "三餐暖食光華店": {"lat": 22.609212, "lon": 120.317042, "precision": "address"},
- "昂-香料咖哩三多店": {"lat": 22.621078, "lon": 120.326854, "precision": "address"},
- "阿財雞絲麵": {"lat": 22.629602, "lon": 120.283532, "precision": "address"},
- "阿英排骨飯": {"lat": 22.628265, "lon": 120.283865, "precision": "address"},
- "女子餃子": {"lat": 22.625934, "lon": 120.281861, "precision": "address"},
- "皮蔻莉義大利小館": {"lat": 22.67334, "lon": 120.298353, "precision": "address"},
- "吃貨食宴室": {"lat": 22.624888, "lon": 120.302384, "precision": "address"},
- "龜一手作烏龍麵": {"lat": 22.614466, "lon": 120.301463, "precision": "address"},
- "鸚鵡螺餐酒館五福店": {"lat": 22.622874, "lon": 120.284904, "precision": "address"},
- "踱啊踱啊創意日式料理": {"lat": 22.68714, "lon": 120.323863, "precision": "address"},
- "188飯麵店": {"lat": 22.597294, "lon": 120.325423, "precision": "address"},
- "餓呆E Dai Noodles": {"lat": 22.657112, "lon": 120.307565, "precision": "address"},
- "合牛精緻鐵板燒": {"lat": 22.61448931, "lon": 120.29532584, "precision": "address"},
- "萬里羊肉": {"lat": 22.61507, "lon": 120.3068, "precision": "address"},
- "古猗園灌湯包": {"lat": 22.61617563, "lon": 120.30610672, "precision": "address"},
- "東泰鮮泰式椒麻雞飯": {"lat": 22.61599902, "lon": 120.30629488, "precision": "address"},
- "肯得福鹹酥雞政德店": {"lat": 22.68084, "lon": 120.3029, "precision": "address"},
- "田多庫脆皮蚵仔煎專賣": {"lat": 22.64319, "lon": 120.31132, "precision": "address"},
- "一幻拉麵新濱町店": {"lat": 22.6190723, "lon": 120.27010376, "precision": "address"},
- "Green餐廳": {"lat": 22.65676636, "lon": 120.29496548, "precision": "address"},
- "中式早餐": {"lat": 22.677438, "lon": 120.315854, "precision": "address"},
- "金田家": {"lat": 22.66483879, "lon": 120.30753482, "precision": "address"},
- "麵屋祥東京醬油拉麵": {"lat": 22.6557, "lon": 120.30227, "precision": "address"},
- "Mr.Pa帕先生餐廚": {"lat": 22.6615363, "lon": 120.2968518, "precision": "address"},
- "帕狄尼諾義大利廚房大立店": {"lat": 22.62163, "lon": 120.29821, "precision": "address"},
- "情韓式餐廳": {"lat": 22.63405292, "lon": 120.30820666, "precision": "address"},
- "洪家担仔麵": {"lat": 22.68719389, "lon": 120.29303479, "precision": "address"},
- "眷鳥咖啡商行": {"lat": 22.62051, "lon": 120.29542, "precision": "address"},
- "禾鮨鐵板燒": {"lat": 22.66127, "lon": 120.30548, "precision": "address"},
- "典咖啡Grace Cafe": {"lat": 22.61458, "lon": 120.30531, "precision": "address"},
- "晴拉麵": {"lat": 22.62764, "lon": 120.32656, "precision": "address"},
- "呦壽司": {"lat": 22.66191094, "lon": 120.30639161, "precision": "address"},
- "土地公黑輪": {"lat": 22.59738812, "lon": 120.27985891, "precision": "address"},
- "月桂烤小卷": {"lat": 22.60890908, "lon": 120.2692625, "precision": "address"},
- "椪嫂蕃薯椪": {"lat": 22.61344907, "lon": 120.26785762, "precision": "address"},
- "龍山寺豬腳麵": {"lat": 22.62317, "lon": 120.35684, "precision": "address"},
- "水水鍋物": {"lat": 22.61604, "lon": 120.28426, "precision": "address"},
- "溫度漢堡": {"lat": 22.64247, "lon": 120.29762, "precision": "address"},
- "盧記烤鴨": {"lat": 22.65887921, "lon": 120.36391205, "precision": "address"},
- "The Borage": {"lat": 22.624901, "lon": 120.2822, "precision": "address"},
- "麺匠飛鳥拉麵": {"lat": 22.6287, "lon": 120.313985, "precision": "address"},
- "Nido Spanish Cuisine": {"lat": 22.66973, "lon": 120.31495, "precision": "address"},
- "老潮派鑄鐵鍋燒文龍東店": {"lat": 22.6407, "lon": 120.3647, "precision": "address"},
- "小栗子海鮮鍋燒專門店": {"lat": 22.61992, "lon": 120.31682, "precision": "address"},
- "蘑菇curry咖哩豬排専門店": {"lat": 22.619583, "lon": 120.297017, "precision": "address"},
- "好哇好哇美式餐館": {"lat": 22.667321, "lon": 120.29772, "precision": "address"},
- "牛室炙燒牛排高雄自由店": {"lat": 22.67843, "lon": 120.313105, "precision": "address"},
- "阿霞燒肉飯": {"lat": 22.6317, "lon": 120.30831, "precision": "address"},
- "隨心肉蛋堡": {"lat": 22.63287, "lon": 120.30756, "precision": "address"},
- "品馨牛排館": {"lat": 22.78483, "lon": 120.24355, "precision": "address"},
- "香腸黑輪(彌陀)": {"lat": 22.78322, "lon": 120.24638, "precision": "address"},
- "77炸雞": {"lat": 22.661484, "lon": 120.306599, "precision": "address"},
- "飢餓小唐": {"lat": 22.63368, "lon": 120.30459, "precision": "address"},
- "山裡螺螺螄粉": {"lat": 22.631288, "lon": 120.32547, "precision": "address"},
- "一本拉麵": {"lat": 22.62408, "lon": 120.30143, "precision": "address"},
- "拉麵天滿": {"lat": 22.614892, "lon": 120.322692, "precision": "address"},
- "初代花山拉麵": {"lat": 22.628731, "lon": 120.312766, "precision": "address"},
- "一本拉麵梟": {"lat": 22.62253, "lon": 120.3176, "precision": "address"},
- "麵場小船": {"lat": 22.59594, "lon": 120.32761, "precision": "address"},
- "鹿鳴商店": {"lat": 22.628879, "lon": 120.312857, "precision": "address"},
- "樂台羽茶": {"lat": 22.67525, "lon": 120.30903, "precision": "address"},
- "油吉條": {"lat": 22.60972, "lon": 120.35274, "precision": "place"},
- "坐看雲起時人文空間": {"lat": 22.85243903, "lon": 120.34040354, "precision": "address"},
- "麵屋重生": {"lat": 22.62035833, "lon": 120.29913686, "precision": "address"},
- "珍好佳香酥雞": {"lat": 22.60972, "lon": 120.35274, "precision": "place"},
- "阿Q凍圓": {"lat": 22.60972, "lon": 120.35274, "precision": "place"},
- "海公公大排檔": {"lat": 22.60972, "lon": 120.35274, "precision": "place"}
+ "APINARA（漢神巨蛋店）": {"lat": 22.67014, "lon": 120.30306, "precision": "address", "addr": "高雄市左營區博愛二路777號"},
+ "謙稻鍋燒 sign in": {"lat": 22.67504, "lon": 120.3115, "precision": "address", "addr": "高雄市左營區子華路45號"},
+ "放下麵子": {"lat": 22.66262, "lon": 120.30343, "precision": "address", "addr": "高雄市左營區博愛二路304號"},
+ "和林拾麵": {"lat": 22.66082, "lon": 120.30529, "precision": "address", "addr": "高雄市左營區富民路128號"},
+ "帕里巴黎 Buffet": {"lat": 22.665927, "lon": 120.303728, "precision": "address", "addr": "高雄市左營區裕誠路486號1F（聯上大飯店）"},
+ "咖啡麵包（捷運左營站，店名待確認）": {"lat": 22.68793, "lon": 120.30905, "precision": "address", "addr": "高雄市左營區高鐵路107號地下一樓"},
+ "The Baker's Kitchen Co.": {"lat": 22.63169, "lon": 120.31806, "precision": "address", "addr": "高雄市苓雅區中正二路56巷33弄17號"},
+ "蓁香茗茶": {"lat": 22.61657, "lon": 120.29841, "precision": "address", "addr": "高雄市苓雅區自強三路121號"},
+ "陳50年老店老牌白糖粿": {"lat": 22.61705, "lon": 120.29853, "precision": "address", "addr": "高雄市苓雅區苓雅二路 自強三路交叉口"},
+ "阿婆意麵": {"lat": 22.62819, "lon": 120.32057, "precision": "address", "addr": "高雄市苓雅區凱旋二路113巷59號"},
+ "鄧記家常牛肉麵": {"lat": 22.62587, "lon": 120.31287, "precision": "address", "addr": "高雄市苓雅區金門街66號"},
+ "Lee & Daughters 李氏商行": {"lat": 22.61327, "lon": 120.31378, "precision": "address", "addr": "高雄市前鎮區二聖二路133號"},
+ "Porto Brezza 海洋微風": {"lat": 22.60816, "lon": 120.29929, "precision": "address", "addr": "高雄市前鎮區成功二路39-1號"},
+ "SERENA全日餐廳（高雄日航酒店）": {"lat": 22.60991, "lon": 120.30504, "precision": "address", "addr": "高雄市前鎮區林森四路268號"},
+ "文璋陽春麵": {"lat": 22.60654, "lon": 120.31352, "precision": "address", "addr": "高雄市前鎮區民裕街69號"},
+ "Mumu Kitchen 烘烤燕麥": {"lat": 22.64559, "lon": 120.29783, "precision": "address", "addr": "高雄市三民區十全二路195號"},
+ "侯記鴨肉飯": {"lat": 22.63478, "lon": 120.29137, "precision": "address", "addr": "高雄市三民區自強一路201號"},
+ "花嶼茶樓": {"lat": 22.72835, "lon": 120.28996, "precision": "address", "addr": "高雄市楠梓區大學東路165號"},
+ "桑桔壽司": {"lat": 22.726437, "lon": 120.324706, "precision": "address", "addr": "高雄市楠梓區楠梓新路157號"},
+ "Humble cafe": {"lat": 22.66139, "lon": 120.2969, "precision": "address", "addr": "高雄市鼓山區華榮路1號"},
+ "三輪懷舊肉燥飯 文忠店": {"lat": 22.66508, "lon": 120.29977, "precision": "address", "addr": "高雄市鼓山區文忠路73號"},
+ "李家圓仔湯": {"lat": 22.62465, "lon": 120.28196, "precision": "address", "addr": "高雄市鹽埕區五福四路234號"},
+ "BASSOTTO PIZZA 巴索托拿坡里披薩": {"lat": 22.62809, "lon": 120.31083, "precision": "address", "addr": "高雄市新興區民生一路52號"},
+ "曼菲斯牛排": {"lat": 22.724969, "lon": 120.326301, "precision": "address", "addr": "高雄市楠梓區朝明路54號"},
+ "菜包李小吃部": {"lat": 22.63411, "lon": 120.29219, "precision": "address", "addr": "高雄市前金區河南二路137號"},
+ "復興北外婆家－裕誠店": {"lat": 22.66082, "lon": 120.29441, "precision": "address", "addr": "高雄市鼓山區裕誠路1657號"},
+ "教父牛排": {"lat": 22.66285, "lon": 120.30216, "precision": "address", "addr": "高雄市鼓山區明華路366號1樓"},
+ "旭集": {"lat": 22.65672, "lon": 120.30653, "precision": "address", "addr": "高雄市鼓山區大順一路115號7樓"},
+ "序．鍋燒": {"lat": 22.686694, "lon": 120.312034, "precision": "address", "addr": "高雄市左營區重義路53號"},
+ "美濃八分飽海產店": {"lat": 22.896015, "lon": 120.543059, "precision": "address", "addr": "高雄市美濃區成功路2號對面"},
+ "和好珈琲店": {"lat": 22.64698, "lon": 120.3191, "precision": "address", "addr": "高雄市三民區興隆街21號"},
+ "DOWA．光島": {"lat": 22.61967, "lon": 120.29179, "precision": "place", "addr": "高雄市苓雅區海邊路110號（高雄流行音樂中心FOCUS 13珊瑚廣場A島礁）"},
+ "19to1鮮選牛排專賣店": {"lat": 22.675215, "lon": 120.319306, "precision": "address", "addr": "高雄市左營區民族一路948號2樓之2"},
+ "W.M咖哩專賣店": {"lat": 22.664847, "lon": 120.29533, "precision": "address", "addr": "高雄市鼓山區民利街121號"},
+ "一碗質樸（高醫總店）": {"lat": 22.644146, "lon": 120.311279, "precision": "address", "addr": "高雄市三民區泰安街22號"},
+ "地一職人牛肉麵": {"lat": 22.65703, "lon": 120.30376, "precision": "address", "addr": "高雄市左營區修明街21號"},
+ "MAGiC TOUCH 樂敘（夢時代店）": {"lat": 22.594696, "lon": 120.307121, "precision": "address", "addr": "高雄市前鎮區中華五路789號1樓（夢時代）"},
+ "阿雪小吃部": {"lat": 22.620172, "lon": 120.271124, "precision": "address", "addr": "高雄市鼓山區延平街8號"},
+ "胖嘟嘟の鬆餅": {"lat": 22.623496, "lon": 120.28459, "precision": "address", "addr": "高雄市鹽埕區莒光街159號"},
+ "木易拉麵": {"lat": 22.641957, "lon": 120.351987, "precision": "address", "addr": "高雄市鳳山區文中街262號"},
+ "花山二代目拉麵": {"lat": 22.662742, "lon": 120.303453, "precision": "address", "addr": "高雄市左營區博愛二路310號"},
+ "日乃屋咖哩（漢神巨蛋店）": {"lat": 22.670033, "lon": 120.303043, "precision": "address", "addr": "高雄市左營區博愛二路777號B1（漢神巨蛋）"},
+ "迷因炸雞 Meme Chk": {"lat": 22.658407, "lon": 120.305755, "precision": "address", "addr": "高雄市左營區忠言路52號"},
+ "藝廚炒燴飯麵": {"lat": 22.665627, "lon": 120.319374, "precision": "address", "addr": "高雄市三民區鼎中路321號"},
+ "JAN's Table": {"lat": 22.663026, "lon": 120.306937, "precision": "address", "addr": "高雄市左營區明華一路162號"},
+ "佬吾炸雞（總店）": {"lat": 22.636658, "lon": 120.391787, "precision": "address", "addr": "高雄市大寮區成功路10號"},
+ "Tori+ 燒鳥專賣店": {"lat": 22.665076, "lon": 120.299792, "precision": "address", "addr": "高雄市鼓山區文忠路73號"},
+ "金品川味牛肉麵館": {"lat": 22.628408, "lon": 120.306013, "precision": "address", "addr": "高雄市新興區忠孝一路200巷2號"},
+ "鋒勝豚王豬排亭": {"lat": 22.61485, "lon": 120.29338, "precision": "address", "addr": "高雄市苓雅區永平路40號"},
+ "燈亮有·麵": {"lat": 22.624996, "lon": 120.301828, "precision": "address", "addr": "高雄市新興區玉竹一街17巷10號"},
+ "Burger Bomb美式餐廳": {"lat": 22.66123, "lon": 120.309118, "precision": "address", "addr": "高雄市左營區明誠二路226號"},
+ "手打蕎麥麵 二八": {"lat": 22.622085, "lon": 120.300345, "precision": "address", "addr": "高雄市前金區仁義街291號"},
+ "密特先生Mr. Meat漢堡排專賣": {"lat": 22.622983, "lon": 120.318145, "precision": "address", "addr": "高雄市苓雅區林泉街67號"},
+ "KATZ卡司韓義料理（文化中心店）": {"lat": 22.62299, "lon": 120.31824, "precision": "address", "addr": "高雄市苓雅區林泉街57號"},
+ "宜景園餐館北方麵食": {"lat": 22.627714, "lon": 120.34963, "precision": "address", "addr": "高雄市鳳山區中山西路198號"},
+ "春蘭刈包": {"lat": 22.62801, "lon": 120.30767, "precision": "address", "addr": "高雄市新興區復興一路5號"},
+ "大胖豬油拌麵": {"lat": 22.625899, "lon": 120.281221, "precision": "address", "addr": "高雄市鹽埕區新樂街229號"},
+ "Dor,留手工義大利麵（巨蛋店）": {"lat": 22.673345, "lon": 120.29755, "precision": "address", "addr": "高雄市左營區新莊一路133號1樓"},
+ "STORY Restaurant 咖啡餐酒專門": {"lat": 22.639627, "lon": 120.35541, "precision": "address", "addr": "高雄市鳳山區八德路296巷22號"},
+ "鮮記螃蟹海產粥（八德林森店）": {"lat": 22.635484, "lon": 120.304874, "precision": "address", "addr": "高雄市新興區林森一路259號"},
+ "老潮派 台灣麵食館（明華店）": {"lat": 22.663033, "lon": 120.306815, "precision": "address", "addr": "高雄市左營區明華一路168號"},
+ "PASTAIO（高雄店）": {"lat": 22.670107, "lon": 120.300648, "precision": "address", "addr": "高雄市左營區新慶路286號"},
+ "GALAKO 旮旯子": {"lat": 22.602128, "lon": 120.306126, "precision": "address", "addr": "高雄市前鎮區中華五路979號"},
+ "瑞園食堂": {"lat": 22.623664, "lon": 120.285285, "precision": "address", "addr": "高雄市鹽埕區新樂街117號"},
+ "究鶴餐館": {"lat": 22.65907, "lon": 120.30669, "precision": "address", "addr": "高雄市左營區富國路98號"},
+ "暉雄辦事處": {"lat": 22.686609, "lon": 120.31721, "precision": "address", "addr": "高雄市左營區文自路1002號"},
+ "鴨點棧烤鴨港點專賣（明誠店）": {"lat": 22.660178, "lon": 120.313161, "precision": "address", "addr": "高雄市三民區明誠二路76-1號"},
+ "這間串燒 This Skewers": {"lat": 22.61774, "lon": 120.29585, "precision": "address", "addr": "高雄市苓雅區青年二路143號"},
+ "天香茶行": {"lat": 22.686958, "lon": 120.313727, "precision": "address", "addr": "高雄市左營區重愛路323號"},
+ "米秝日式飯糰": {"lat": 22.681756, "lon": 120.322885, "precision": "address", "addr": "高雄市仁武區霞海路28號"},
+ "綠川街上海生煎包": {"lat": 22.635238, "lon": 120.283011, "precision": "address", "addr": "高雄市鼓山區綠川街27-2號"},
+ "三日酵菠蘿專賣店": {"lat": 22.629839, "lon": 120.307998, "precision": "address", "addr": "高雄市新興區復興一路47-1號"},
+ "樋口飯糰": {"lat": 22.650066, "lon": 120.280936, "precision": "address", "addr": "高雄市鼓山區翠華路137號"},
+ "不凡水餃": {"lat": 22.658677, "lon": 120.295013, "precision": "address", "addr": "高雄市鼓山區美術東五路39號"},
+ "豚豚厚切豬排": {"lat": 22.677561, "lon": 120.302789, "precision": "address", "addr": "高雄市左營區文萊路302號1樓"},
+ "文記左營上海蘿蔔絲餅": {"lat": 22.69408, "lon": 120.299424, "precision": "address", "addr": "高雄市左營區左營大路719號"},
+ "魚樂陳鹽烤魚泰國蝦": {"lat": 22.718432, "lon": 120.292118, "precision": "address", "addr": "高雄市楠梓區後昌新路8號"},
+ "梨不開你": {"lat": 22.666498, "lon": 120.299789, "precision": "place", "addr": "高雄市左營區瑞豐夜市第三排"},
+ "柒壹喫堂": {"lat": 22.623212, "lon": 120.283871, "precision": "address", "addr": "高雄市鹽埕區五福四路147號"},
+ "咕嚕咕嚕家成功店": {"lat": 22.618661, "lon": 120.296054, "precision": "address", "addr": "高雄市前金區成功一路260號1樓"},
+ "Rom'antica Pizza羅馬披薩美術青海店": {"lat": 22.651079, "lon": 120.289028, "precision": "address", "addr": "高雄市鼓山區青海路111號"},
+ "夯下去和牛燒肉放題高雄富國店": {"lat": 22.658467, "lon": 120.306385, "precision": "address", "addr": "高雄市左營區富國路73號2樓"},
+ "鹿邊燒肉至聖店": {"lat": 22.659443, "lon": 120.307384, "precision": "address", "addr": "高雄市左營區至聖路163號"},
+ "囍肉燥飯": {"lat": 22.640041, "lon": 120.287587, "precision": "address", "addr": "高雄市三民區中庸街187號"},
+ "好事餐廳 Hó-Sū": {"lat": 22.62541, "lon": 120.29124, "precision": "address", "addr": "高雄市前金區市中一路167號1樓"},
+ "禹人部落串燒": {"lat": 22.645286, "lon": 120.342666, "precision": "address", "addr": "高雄市三民區陽明路366號"},
+ "禪燒肉高雄店": {"lat": 22.629938, "lon": 120.295807, "precision": "address", "addr": "高雄市前金區中華三路124號"},
+ "六姐傳統飯糰特製蛋餅專賣店": {"lat": 22.624351, "lon": 120.284428, "precision": "address", "addr": "高雄市鹽埕區新樂街151號"},
+ "Bassotto Caffè巴索托咖啡館": {"lat": 22.625974, "lon": 120.316177, "precision": "address", "addr": "高雄市苓雅區林南街6號"},
+ "SARU麵屋猿": {"lat": 22.653027, "lon": 120.308551, "precision": "address", "addr": "高雄市三民區自由一路237號"},
+ "玖八妻定食": {"lat": 22.67277, "lon": 120.311353, "precision": "place", "addr": "高雄市左營區自由三路261號（自由黃昏市場）"},
+ "及時樂漢堡中華店": {"lat": 22.654801, "lon": 120.292512, "precision": "address", "addr": "高雄市鼓山區中華一路469號"},
+ "肆意咖啡酒館": {"lat": 22.645031, "lon": 120.303298, "precision": "address", "addr": "高雄市三民區博愛一路142號"},
+ "大港參貳牛排館鼎山店": {"lat": 22.654172, "lon": 120.319119, "precision": "address", "addr": "高雄市三民區鼎山街494號"},
+ "快義點Presto Pasta": {"lat": 22.658812, "lon": 120.307174, "precision": "address", "addr": "高雄市左營區富國路60號（龍華市場92攤）"},
+ "左營酸辣麵": {"lat": 22.690328, "lon": 120.294275, "precision": "address", "addr": "高雄市左營區實踐路22號"},
+ "好吃的麻醬麵": {"lat": 22.614104, "lon": 120.301984, "precision": "address", "addr": "高雄市苓雅區中華四路90號"},
+ "三餐暖食光華店": {"lat": 22.609212, "lon": 120.317042, "precision": "address", "addr": "高雄市前鎮區光華二路42號"},
+ "昂-香料咖哩三多店": {"lat": 22.621078, "lon": 120.326854, "precision": "address", "addr": "高雄市苓雅區三多二路29-1號"},
+ "阿財雞絲麵": {"lat": 22.629602, "lon": 120.283532, "precision": "address", "addr": "高雄市鹽埕區壽星街11號"},
+ "阿英排骨飯": {"lat": 22.628265, "lon": 120.283865, "precision": "address", "addr": "高雄市鹽埕區富野路79-2號"},
+ "女子餃子": {"lat": 22.625934, "lon": 120.281861, "precision": "address", "addr": "高雄市鹽埕區七賢三路113之2號"},
+ "皮蔻莉義大利小館": {"lat": 22.67334, "lon": 120.298353, "precision": "address", "addr": "高雄市左營區華夏路397號"},
+ "吃貨食宴室": {"lat": 22.624888, "lon": 120.302384, "precision": "address", "addr": "高雄市新興區文橫一路25巷16號"},
+ "龜一手作烏龍麵": {"lat": 22.614466, "lon": 120.301463, "precision": "address", "addr": "高雄市苓雅區中華四路75號2樓（陽光大飯店）"},
+ "鸚鵡螺餐酒館五福店": {"lat": 22.622874, "lon": 120.284904, "precision": "address", "addr": "高雄市鹽埕區五福四路117號"},
+ "踱啊踱啊創意日式料理": {"lat": 22.68714, "lon": 120.323863, "precision": "address", "addr": "高雄市仁武區霞海路340號"},
+ "188飯麵店": {"lat": 22.597294, "lon": 120.325423, "precision": "address", "addr": "高雄市鳳山區忠誠路188號"},
+ "餓呆E Dai Noodles": {"lat": 22.657112, "lon": 120.307565, "precision": "address", "addr": "高雄市左營區大順一路256號"},
+ "合牛精緻鐵板燒": {"lat": 22.61448931, "lon": 120.29532584, "precision": "address", "addr": "高雄市苓雅區四維四路186號"},
+ "萬里羊肉": {"lat": 22.61507, "lon": 120.3068, "precision": "address", "addr": "高雄市苓雅區文橫二路2號"},
+ "古猗園灌湯包": {"lat": 22.61617563, "lon": 120.30610672, "precision": "address", "addr": "高雄市苓雅區興中一路385號"},
+ "東泰鮮泰式椒麻雞飯": {"lat": 22.61599902, "lon": 120.30629488, "precision": "address", "addr": "高雄市苓雅區文橫二路35號"},
+ "肯得福鹹酥雞政德店": {"lat": 22.68084, "lon": 120.3029, "precision": "address", "addr": "高雄市左營區政德路647號"},
+ "田多庫脆皮蚵仔煎專賣": {"lat": 22.64319, "lon": 120.31132, "precision": "address", "addr": "高雄市三民區山東街99號"},
+ "一幻拉麵新濱町店": {"lat": 22.6190723, "lon": 120.27010376, "precision": "address", "addr": "高雄市鼓山區濱海一路109-1號"},
+ "Green餐廳": {"lat": 22.65676636, "lon": 120.29496548, "precision": "address", "addr": "高雄市鼓山區富農路308號"},
+ "中式早餐": {"lat": 22.677438, "lon": 120.315854, "precision": "address", "addr": "高雄市左營區菜公一路60號"},
+ "金田家": {"lat": 22.66483879, "lon": 120.30753482, "precision": "address", "addr": "高雄市左營區安吉街380號"},
+ "麵屋祥東京醬油拉麵": {"lat": 22.6557, "lon": 120.30227, "precision": "address", "addr": "高雄市鼓山區大順一路459號"},
+ "Mr.Pa帕先生餐廚": {"lat": 22.6615363, "lon": 120.2968518, "precision": "address", "addr": "高雄市鼓山區華榮路7號"},
+ "帕狄尼諾義大利廚房大立店": {"lat": 22.62163, "lon": 120.29821, "precision": "address", "addr": "高雄市前金區五福三路57號大立百貨8樓"},
+ "情韓式餐廳": {"lat": 22.63405292, "lon": 120.30820666, "precision": "address", "addr": "高雄市新興區七賢一路311號3樓"},
+ "洪家担仔麵": {"lat": 22.68719389, "lon": 120.29303479, "precision": "address", "addr": "高雄市左營區左營大路349號"},
+ "眷鳥咖啡商行": {"lat": 22.62051, "lon": 120.29542, "precision": "address", "addr": "高雄市前金區成功一路292-1號"},
+ "禾鮨鐵板燒": {"lat": 22.66127, "lon": 120.30548, "precision": "address", "addr": "高雄市左營區明誠二路476號"},
+ "典咖啡Grace Cafe": {"lat": 22.61458, "lon": 120.30531, "precision": "address", "addr": "高雄市苓雅區仁智街4號"},
+ "晴拉麵": {"lat": 22.62764, "lon": 120.32656, "precision": "address", "addr": "高雄市苓雅區福安路351號"},
+ "呦壽司": {"lat": 22.66191094, "lon": 120.30639161, "precision": "address", "addr": "高雄市左營區富國路139號"},
+ "土地公黑輪": {"lat": 22.59738812, "lon": 120.27985891, "precision": "address", "addr": "高雄市旗津區中洲三路13巷58號"},
+ "月桂烤小卷": {"lat": 22.60890908, "lon": 120.2692625, "precision": "address", "addr": "高雄市旗津區旗津三路900號"},
+ "椪嫂蕃薯椪": {"lat": 22.61344907, "lon": 120.26785762, "precision": "address", "addr": "高雄市旗津區通山路40號"},
+ "龍山寺豬腳麵": {"lat": 22.62317, "lon": 120.35684, "precision": "address", "addr": "高雄市鳳山區立德街224號"},
+ "水水鍋物": {"lat": 22.61604, "lon": 120.28426, "precision": "address", "addr": "高雄市鼓山區蓬萊路1之12號"},
+ "溫度漢堡": {"lat": 22.64247, "lon": 120.29762, "precision": "address", "addr": "高雄市三民區錦州街170號"},
+ "盧記烤鴨": {"lat": 22.65887921, "lon": 120.36391205, "precision": "address", "addr": "高雄市鳥松區大埤路1-1號"},
+ "The Borage": {"lat": 22.624901, "lon": 120.2822, "precision": "address", "addr": "高雄市鹽埕區瀨南街141-7號鹽埕第一公有市場"},
+ "麺匠飛鳥拉麵": {"lat": 22.6287, "lon": 120.313985, "precision": "address", "addr": "高雄市苓雅區光華一路182號"},
+ "Nido Spanish Cuisine": {"lat": 22.66973, "lon": 120.31495, "precision": "address", "addr": "高雄市左營區文守路43巷12號"},
+ "老潮派鑄鐵鍋燒文龍東店": {"lat": 22.6407, "lon": 120.3647, "precision": "address", "addr": "高雄市鳳山區文龍東路392號"},
+ "小栗子海鮮鍋燒專門店": {"lat": 22.61992, "lon": 120.31682, "precision": "address", "addr": "高雄市苓雅區光華一路69號"},
+ "蘑菇curry咖哩豬排専門店": {"lat": 22.619583, "lon": 120.297017, "precision": "address", "addr": "高雄市前金區自強三路235巷7號"},
+ "好哇好哇美式餐館": {"lat": 22.667321, "lon": 120.29772, "precision": "address", "addr": "高雄市鼓山區明倫路77號"},
+ "牛室炙燒牛排高雄自由店": {"lat": 22.67843, "lon": 120.313105, "precision": "address", "addr": "高雄市左營區自由三路531號"},
+ "阿霞燒肉飯": {"lat": 22.6317, "lon": 120.30831, "precision": "address", "addr": "高雄市新興區復興一路70號"},
+ "隨心肉蛋堡": {"lat": 22.63287, "lon": 120.30756, "precision": "address", "addr": "高雄市新興區仁愛一街202號"},
+ "品馨牛排館": {"lat": 22.78483, "lon": 120.24355, "precision": "address", "addr": "高雄市彌陀區過港路18號"},
+ "香腸黑輪(彌陀)": {"lat": 22.78322, "lon": 120.24638, "precision": "address", "addr": "高雄市彌陀區中正西路201-235號"},
+ "77炸雞": {"lat": 22.661484, "lon": 120.306599, "precision": "address", "addr": "高雄市左營區富國路196號"},
+ "飢餓小唐": {"lat": 22.63368, "lon": 120.30459, "precision": "address", "addr": "高雄市新興區林森一路227號"},
+ "山裡螺螺螄粉": {"lat": 22.631288, "lon": 120.32547, "precision": "address", "addr": "高雄市苓雅區武廟路159號"},
+ "一本拉麵": {"lat": 22.62408, "lon": 120.30143, "precision": "address", "addr": "高雄市新興區中山一路2號"},
+ "拉麵天滿": {"lat": 22.614892, "lon": 120.322692, "precision": "address", "addr": "高雄市苓雅區和平二路272號"},
+ "初代花山拉麵": {"lat": 22.628731, "lon": 120.312766, "precision": "address", "addr": "高雄市新興區民族二路5號"},
+ "一本拉麵梟": {"lat": 22.62253, "lon": 120.3176, "precision": "address", "addr": "高雄市苓雅區廣州一街123-1號"},
+ "麵場小船": {"lat": 22.59594, "lon": 120.32761, "precision": "address", "addr": "高雄市鳳山區自強二路116號"},
+ "鹿鳴商店": {"lat": 22.628879, "lon": 120.312857, "precision": "address", "addr": "高雄市新興區民族二路11號"},
+ "樂台羽茶": {"lat": 22.67525, "lon": 120.30903, "precision": "address", "addr": "高雄市左營區孟子路360號"},
+ "油吉條": {"lat": 22.60972, "lon": 120.35274, "precision": "place", "addr": "高雄市鳳山區中崙一路77號青年夜市"},
+ "坐看雲起時人文空間": {"lat": 22.85243903, "lon": 120.34040354, "precision": "address", "addr": "高雄市阿蓮區菩提二路501號"},
+ "麵屋重生": {"lat": 22.62035833, "lon": 120.29913686, "precision": "address", "addr": "高雄市前金區中華四路315號"},
+ "珍好佳香酥雞": {"lat": 22.60972, "lon": 120.35274, "precision": "place", "addr": "高雄市鳳山區中崙一路77號青年夜市"},
+ "阿Q凍圓": {"lat": 22.60972, "lon": 120.35274, "precision": "place", "addr": "高雄市鳳山區中崙一路77號青年夜市"},
+ "海公公大排檔": {"lat": 22.60972, "lon": 120.35274, "precision": "place", "addr": "高雄市鳳山區中崙一路77號青年夜市"}
 };
 var DISTRICTS = ["全部", "左營區", "楠梓區", "鼓山區", "三民區", "仁武區", "鳥松區", "鹽埕區", "前金區", "新興區", "苓雅區", "鳳山區", "前鎮區", "旗津區", "大寮區", "彌陀區", "阿蓮區", "美濃區"];
 var STORAGE_KEY = "kaohsiung-restaurant-book-v1";
@@ -2890,21 +2898,44 @@ function buildTabs(){
   });
 }
 
-/* Google 地圖跳轉連結：用店名＋行政區搜尋（比純座標好認，也拿得到店家資訊卡）；
-   店名未知的店不加，搜了也沒意義。只是連結跳轉，不嵌入 Google 地圖。 */
+/* 距離以福山公園（高雄市左營區榮總路203號，22.68249, 120.32158）為起點：
+   用 COORDS 每家座標算直線距離，乘 1.3 估道路距離，市區均速約 30 km/h 估開車分鐘。
+   只是估算，實際以 Google 地圖路線規劃的即時路況為準。 */
+var HOME = {name: "福山公園", lat: 22.68249, lon: 120.32158};
+function distOf(r){
+  var c = COORDS[r.name];
+  if(!c) return null;
+  var rad = Math.PI / 180;
+  var dLat = (c.lat - HOME.lat) * rad, dLon = (c.lon - HOME.lon) * rad;
+  var a = Math.sin(dLat/2) * Math.sin(dLat/2)
+    + Math.cos(HOME.lat * rad) * Math.cos(c.lat * rad)
+    * Math.sin(dLon/2) * Math.sin(dLon/2);
+  var roadKm = 6371 * 2 * Math.asin(Math.sqrt(a)) * 1.3;
+  return {km: roadKm, mins: Math.max(1, Math.round(roadKm / 30 * 60))};
+}
+function distHtml(r){
+  var d = distOf(r);
+  if(!d) return "";
+  return '<p class="dist-line">距福山公園約 <strong>' + d.km.toFixed(1) + ' km</strong>'
+    + ' · 開車約 <strong>' + d.mins + ' 分鐘</strong> <span class="est">（估算）</span></p>';
+}
+
+/* Google 地圖連結：開從福山公園出發的開車路線規劃（destination 用店名＋地址），
+   點了看即時路況實際時間；店名未知的店不加。只是連結跳轉，不嵌入 Google 地圖。 */
 var GMAP_PIN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.2A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.8C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.6" r="2.3"/></svg>';
 function gmapsUrl(r){
   if(!r || !r.name) return null;
   if(r.name.indexOf("待確認") === 0 || r.name.indexOf("店名未知") !== -1) return null;
-  var q = r.name + " 高雄";
-  if(r.district && /區$/.test(r.district)) q += " " + r.district;
-  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+  var c = COORDS[r.name];
+  var dest = r.name + " " + (c && c.addr ? c.addr : "高雄" + (r.district || ""));
+  return "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(HOME.name)
+    + "&destination=" + encodeURIComponent(dest) + "&travelmode=driving";
 }
 function gmapsBtn(r, cls){
   var u = gmapsUrl(r);
   if(!u) return "";
   return '<a class="'+cls+'" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer"'
-    + ' aria-label="在 Google 地圖開啟'+esc(r.name)+'">'+GMAP_PIN_SVG+'Google 地圖 ↗</a>';
+    + ' aria-label="在 Google 地圖看從福山公園開車到'+esc(r.name)+'的路線">'+GMAP_PIN_SVG+'Google 地圖路線 ↗</a>';
 }
 
 function cardHtml(r){
@@ -2957,6 +2988,7 @@ function cardHtml(r){
     +   '<span class="badge type">'+esc(r.type)+'</span>'
     +   (st.eaten ? '<span class="badge done">✓ 吃過了</span>' : '')
     + '</div>'
+    + distHtml(r)
     + '<p class="note-text">'+esc(r.note)+'</p>'
     + '<p class="meta">來源：'+esc(r.source)+'・'+esc(r.date)+'</p>'
     + '</div></div>'
@@ -3001,17 +3033,23 @@ function render(){
     html += visible.map(function(r){ return cardHtml(r); }).join("");
   }
 
-  if(sortMode === "rating"){
+  if(sortMode === "rating" || sortMode === "distance"){
     var base = currentTab === "全部" ? DATA.slice()
       : DATA.filter(function(r){return r.group==="主表" && r.district===currentTab;});
     var visible = base.filter(function(r){ return matches(r, q, onlyUneaten); });
     visible.sort(function(a, b){
-      var diff = entry(b).rating - entry(a).rating;
+      var diff;
+      if(sortMode === "distance"){
+        var da = distOf(a), db = distOf(b);
+        diff = (da ? da.km : Infinity) - (db ? db.km : Infinity);
+      }else{
+        diff = entry(b).rating - entry(a).rating;
+      }
       return diff !== 0 ? diff : DATA.indexOf(a) - DATA.indexOf(b);
     });
     if(visible.length){
       shown = visible.length;
-      html += '<h2 class="district">依評分排序<span class="count">'+visible.length+' 家</span></h2>';
+      html += '<h2 class="district">'+(sortMode === "distance" ? "依距離排序（近到遠）" : "依評分排序")+'<span class="count">'+visible.length+' 家</span></h2>';
       html += visible.map(function(r){ return cardHtml(r); }).join("");
     }
   }else if(currentTab === "全部"){
