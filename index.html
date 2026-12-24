@@ -125,7 +125,6 @@ h2.district.eaten-divider{color:var(--muted);margin-top:38px;scroll-margin-top:1
 .card-info{flex:1;min-width:0}
 .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .card h3{margin:0;font-size:1.18rem;line-height:1.35}
-.card.eaten h3{text-decoration:line-through;text-decoration-color:var(--accent);text-decoration-thickness:2px}
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0}
 .badge{
   font-size:.8rem;border-radius:99px;padding:2px 10px;background:var(--accent-soft);color:var(--accent);font-weight:600;
@@ -134,6 +133,13 @@ h2.district.eaten-divider{color:var(--muted);margin-top:38px;scroll-margin-top:1
 .badge.cat-meal{background:var(--accent-soft);color:var(--accent)}
 .badge.cat-cafe{background:var(--cafe-soft);color:var(--cafe)}
 .badge.done{background:var(--green-soft);color:var(--green)}
+.badge.closed-day{background:transparent;color:var(--accent);border:1px solid var(--accent);font-weight:700}
+.badge.today-closed{background:var(--accent);color:#fff;font-weight:800}
+@media (prefers-color-scheme: dark){.badge.today-closed{color:#241611}}
+.card.closed-today{background:var(--chip)}
+.card.closed-today h3{color:var(--muted)}
+.card.closed-today .thumb img{filter:saturate(.3);opacity:.75}
+#todayLine strong{color:var(--accent)}
 .meta{color:var(--muted);font-size:.88rem;margin-top:9px}
 .dist-line{
   display:inline-block;margin:10px 0 0;padding:5px 12px;border-radius:99px;
@@ -277,7 +283,8 @@ footer p{margin:.45em 0}
     </svg>
     <h1>高雄待吃餐廳小書</h1>
     <p class="sub">收藏＋朋友轉傳的好店，一家一家慢慢吃 🐾</p>
-    <p class="sub">整理日期：2026-12-23・共 170 家</p>
+    <p class="sub">整理日期：2026-12-24・共 170 家</p>
+    <p class="sub" id="todayLine"></p>
   </header>
 
   <section class="progress-box" aria-label="待吃進度">
@@ -323,7 +330,8 @@ footer p{margin:.45em 0}
       <summary>更多說明</summary>
       <p>這本小書整理自 Instagram 收藏與朋友轉傳的貼文。收藏總數顯示 400 筆，實際取得並掃描 289 筆，其餘 111 筆未能取得檢查；朋友轉傳部分已於 2026-12-23 把全部對話逐一打開確認，是吃的就加進來，當天新增 133 家；同日晚間再排查被包裝的 Maps／FB 連結，補進美濃 3 家（鳳兒越南河粉、美濃肉圓、美津濃海鮮餐廳）與市區 3 家（希ラーメン拉麵、鼎華私廚麻辣火鍋、高雄第一豆漿燒餅堡），全書共 170 家（正餐 152、咖啡甜點 18）。同一家被轉傳多次只留一家；合集貼文裡的高雄店家逐家拆開收錄。</p>
       <p>縮圖只放食物畫面、不要有人，優先用 Google 地圖照片：170 家中 153 家是 Google 地圖照片（標「Google 地圖照片」，其中 Porto Brezza 海洋微風為建築外觀夕陽照）；11 家在 Google 地圖抓不到合適照片，保留對應 IG 貼文封面裁切（標「合集貼文縮圖」的幾家來自同一篇合集貼文）；和好珈琲店為本店食記照片（標「食記照片」）；4 家為網路食物照片；美濃肉圓查無可確認的本店食物照，先用無照片佔位。點縮圖可開原 IG 貼文（無 IG 連結的店點縮圖不會跳轉）。</p>
-      <p>價格、公休日、營業時間等為 IG 貼文裡的資訊，未即時查證，出發前建議再確認。打勾、評分與筆記保存在開啟連結的這台裝置瀏覽器裡，每個人看到的進度互不影響，換裝置或清除瀏覽資料後會歸零。</p>
+      <p>價格、營業時間等為 IG 貼文裡的資訊，未即時查證，出發前建議再確認。打勾、評分與筆記保存在開啟連結的這台裝置瀏覽器裡，每個人看到的進度互不影響，換裝置或清除瀏覽資料後會歸零。</p>
+      <p>公休標示：2026-12-24 逐家查 Places 營業時間與店家自介（少數採原貼文備註），170 家中 127 家確認——68 家有固定公休日（卡片標「週X公休」，若今天公休會標「今日公休」並淡化卡片）、59 家無固定公休；其餘 43 家查不到可確認的本店營業時間、或各來源不一致，先不標示（沒標示不代表今天有開），已排入每日更新續查補齊。臨時公休、節日異動以店家公告為準，出發前建議再確認。</p>
       <p>離線小提示：第一次用網路打開後，把這頁「加入主畫面」，之後沒網路時多半也能從主畫面打開這本小書（清單、縮圖、打勾和筆記都在這台裝置上）；若打不開，連上網路重新整理一次就好。</p>
       <p>分類切換（全部／正餐／咖啡甜點）篩選下方清單：早午餐歸正餐，咖啡廳、甜點、飲料、麵包歸咖啡甜點。</p>
       <p>每張卡片的距離以福山公園為起點估算：直線距離乘 1.3 估道路距離，再以市區均速約 30 km/h 估開車時間，所以只供參考；點卡片上的「Google 地圖」按鈕會開從福山公園出發的開車路線規劃，那裡看得到即時路況的實際時間。預設先按行政區分組（區的順序依各區最近一家），區內依距離近到遠；也可以改選「依距離排序（近到遠）」或「依評分排序」。打勾吃過的店會集中到頁面最後的「已吃過」專區（專區內依個人評分高到低，未評分的依距離近到遠），未吃的維持原本的行政區／距離／評分排序；上方「已吃過（N）」按鈕可以快速跳到專區。</p>
@@ -548,7 +556,7 @@ var DATA = [
   "source": "收藏",
   "date": "2025-03-20",
   "links": ["https://www.instagram.com/reel/DHbRUG2yljZ/"],
-  "note": "高雄市三民區十全二路195號；08:00–16:00；星期一、二、三公休；貼文建議先訂位；同一篇貼文共介紹3家早午餐",
+  "note": "高雄市三民區十全二路195號；08:00–16:00；公休日待確認（原貼文與店家自介說法不一致）；貼文建議先訂位；同一篇貼文共介紹3家早午餐",
   "group": "主表"
  },
  {
@@ -2924,6 +2932,139 @@ var COORDS = {
  "鼎華私廚麻辣火鍋": {"lat": 22.663039, "lon": 120.307884, "precision": "address", "addr": "高雄市左營區明華一路116號"},
  "高雄第一豆漿燒餅堡": {"lat": 22.654889, "lon": 120.278608, "precision": "address", "addr": "高雄市鼓山區西藏街248號"}
 };
+/* 公休日（2026-12-24 逐家查 Places 營業時間／店家自介，少數採原貼文備註）：
+   以店名為鍵，值為公休的星期陣列（0=週日、1=週一…6=週六）；空陣列＝無固定公休。
+   沒列在這裡的 43 家是查不到可確認的本店營業時間、或來源不一致，先不標示，
+   待查清單在 fullscan/closed_days.json，每日更新續查補齊後再加進來。 */
+var CLOSED_DAYS = {
+ "APINARA（漢神巨蛋店）": [],
+ "謙稻鍋燒 sign in": [],
+ "放下麵子": [],
+ "帕里巴黎 Buffet": [],
+ "The Baker's Kitchen Co.": [],
+ "陳50年老店老牌白糖粿": [],
+ "阿婆意麵": [0],
+ "鄧記家常牛肉麵": [4],
+ "Lee & Daughters 李氏商行": [3, 4],
+ "文璋陽春麵": [0, 1],
+ "侯記鴨肉飯": [1],
+ "桑桔壽司": [0, 1],
+ "Humble cafe": [],
+ "李家圓仔湯": [1],
+ "曼菲斯牛排": [1, 2],
+ "菜包李小吃部": [1, 2],
+ "教父牛排": [],
+ "序．鍋燒": [2],
+ "美濃八分飽海產店": [],
+ "和好珈琲店": [1],
+ "19to1鮮選牛排專賣店": [],
+ "W.M咖哩專賣店": [],
+ "一碗質樸（高醫總店）": [0],
+ "MAGiC TOUCH 樂敘（夢時代店）": [],
+ "阿雪小吃部": [5, 6],
+ "胖嘟嘟の鬆餅": [1, 2],
+ "木易拉麵": [2],
+ "花山二代目拉麵": [],
+ "日乃屋咖哩（漢神巨蛋店）": [],
+ "迷因炸雞 Meme Chk": [],
+ "藝廚炒燴飯麵": [],
+ "JAN's Table": [1, 2],
+ "佬吾炸雞（總店）": [1],
+ "Tori+ 燒鳥專賣店": [],
+ "金品川味牛肉麵館": [0],
+ "Burger Bomb美式餐廳": [1, 2],
+ "手打蕎麥麵 二八": [1],
+ "密特先生Mr. Meat漢堡排專賣": [2, 3],
+ "宜景園餐館北方麵食": [],
+ "大胖豬油拌麵": [],
+ "Dor,留手工義大利麵（巨蛋店）": [],
+ "STORY Restaurant 咖啡餐酒專門": [],
+ "鮮記螃蟹海產粥（八德林森店）": [2, 3],
+ "老潮派 台灣麵食館（明華店）": [],
+ "PASTAIO（高雄店）": [],
+ "GALAKO 旮旯子": [2, 3],
+ "究鶴餐館": [],
+ "暉雄辦事處": [],
+ "鴨點棧烤鴨港點專賣（明誠店）": [],
+ "這間串燒 This Skewers": [],
+ "米秝日式飯糰": [3],
+ "綠川街上海生煎包": [2],
+ "三日酵菠蘿專賣店": [0, 1],
+ "樋口飯糰": [1, 2],
+ "不凡水餃": [0],
+ "豚豚厚切豬排": [1],
+ "文記左營上海蘿蔔絲餅": [0, 1],
+ "魚樂陳鹽烤魚泰國蝦": [],
+ "柒壹喫堂": [],
+ "咕嚕咕嚕家成功店": [],
+ "Rom'antica Pizza羅馬披薩美術青海店": [],
+ "夯下去和牛燒肉放題高雄富國店": [],
+ "鹿邊燒肉至聖店": [],
+ "囍肉燥飯": [0],
+ "好事餐廳 Hó-Sū": [],
+ "禹人部落串燒": [1],
+ "禪燒肉高雄店": [],
+ "六姐傳統飯糰特製蛋餅專賣店": [0, 6],
+ "Bassotto Caffè巴索托咖啡館": [],
+ "SARU麵屋猿": [1],
+ "及時樂漢堡中華店": [],
+ "肆意咖啡酒館": [],
+ "大港參貳牛排館鼎山店": [],
+ "快義點Presto Pasta": [0, 1],
+ "左營酸辣麵": [0],
+ "好吃的麻醬麵": [0, 6],
+ "三餐暖食光華店": [],
+ "昂-香料咖哩三多店": [3],
+ "阿財雞絲麵": [0],
+ "阿英排骨飯": [3, 4],
+ "女子餃子": [2, 3],
+ "皮蔻莉義大利小館": [0, 1],
+ "吃貨食宴室": [1, 2],
+ "龜一手作烏龍麵": [],
+ "鸚鵡螺餐酒館五福店": [],
+ "踱啊踱啊創意日式料理": [2, 3],
+ "188飯麵店": [0, 6],
+ "餓呆E Dai Noodles": [1],
+ "合牛精緻鐵板燒": [],
+ "萬里羊肉": [3],
+ "古猗園灌湯包": [1],
+ "東泰鮮泰式椒麻雞飯": [],
+ "肯得福鹹酥雞政德店": [],
+ "田多庫脆皮蚵仔煎專賣": [1],
+ "一幻拉麵新濱町店": [],
+ "Green餐廳": [],
+ "金田家": [4],
+ "情韓式餐廳": [],
+ "洪家担仔麵": [0],
+ "禾鮨鐵板燒": [],
+ "晴拉麵": [],
+ "土地公黑輪": [],
+ "椪嫂蕃薯椪": [1],
+ "盧記烤鴨": [1],
+ "The Borage": [1, 2, 3],
+ "麺匠飛鳥拉麵": [],
+ "老潮派鑄鐵鍋燒文龍東店": [],
+ "蘑菇curry咖哩豬排専門店": [0, 1],
+ "牛室炙燒牛排高雄自由店": [],
+ "品馨牛排館": [1],
+ "77炸雞": [],
+ "山裡螺螺螄粉": [2],
+ "拉麵天滿": [3],
+ "初代花山拉麵": [],
+ "一本拉麵梟": [],
+ "麵場小船": [4],
+ "鹿鳴商店": [1],
+ "樂台羽茶": [],
+ "油吉條": [2, 3],
+ "坐看雲起時人文空間": [2],
+ "麵屋重生": [],
+ "海公公大排檔": [1, 2, 3],
+ "鳳兒越南河粉": [1],
+ "美濃肉圓": [0],
+ "美津濃海鮮餐廳": [3],
+ "鼎華私廚麻辣火鍋": [2],
+ "高雄第一豆漿燒餅堡": [1]
+};
 var DISTRICTS = ["全部", "左營區", "楠梓區", "鼓山區", "三民區", "仁武區", "鳥松區", "鹽埕區", "前金區", "新興區", "苓雅區", "鳳山區", "前鎮區", "旗津區", "大寮區", "彌陀區", "阿蓮區", "美濃區"];
 var STORAGE_KEY = "kaohsiung-restaurant-book-v1";
 var state = loadState();
@@ -3068,6 +3209,38 @@ function gmapsBtn(r, cls){
     + ' aria-label="在 Google 地圖看從福山公園開車到'+esc(r.name)+'的路線">'+GMAP_PIN_SVG+'Google 地圖路線 ↗</a>';
 }
 
+/* 公休標示：依使用者裝置的今天星期判斷；查不到公休資訊的店不標示（不代表今天有開） */
+var WEEKDAY_ZH = ["日", "一", "二", "三", "四", "五", "六"];
+var TODAY_DOW = new Date().getDay();
+function closedDaysOf(r){
+  var d = CLOSED_DAYS[r.name];
+  return Array.isArray(d) ? d : null;
+}
+function closedLabel(r){
+  var d = closedDaysOf(r);
+  if(!d || !d.length) return "";
+  var sorted = d.slice().sort(function(a, b){ return ((a + 6) % 7) - ((b + 6) % 7); });
+  return "週" + sorted.map(function(x){ return WEEKDAY_ZH[x]; }).join("、") + "公休";
+}
+function isClosedToday(r){
+  var d = closedDaysOf(r);
+  return !!(d && d.indexOf(TODAY_DOW) !== -1);
+}
+function updateTodayLine(){
+  var el = document.getElementById("todayLine");
+  if(!el) return;
+  var n = 0, pending = 0;
+  DATA.forEach(function(r){
+    if(r.group !== "主表" || isKicked(r)) return;
+    if(closedDaysOf(r) === null) pending++;
+    else if(isClosedToday(r)) n++;
+  });
+  el.innerHTML = "今天週" + WEEKDAY_ZH[TODAY_DOW]
+    + (n ? "・<strong>已知今日公休 " + n + " 家</strong>（卡片已標示）"
+         : "・已知固定公休的店今天都有開")
+    + (pending ? "・另 " + pending + " 家公休日待查" : "");
+}
+
 function cardHtml(r){
   var st = entry(r);
   var links = r.links.length
@@ -3107,7 +3280,9 @@ function cardHtml(r){
       + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.2A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.8C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.6" r="2.3"/></svg>'
       + '<span>無照片</span></div>';
   }
-  return '<article class="card'+(st.eaten?" eaten":"")+'" data-id="'+esc(r.id)+'">'
+  var closedToday = isClosedToday(r);
+  var closedLbl = closedLabel(r);
+  return '<article class="card'+(st.eaten?" eaten":"")+(closedToday?" closed-today":"")+'" data-id="'+esc(r.id)+'">'
     + '<div class="card-top">'
     + thumbHtml
     + '<div class="card-info">'
@@ -3116,6 +3291,8 @@ function cardHtml(r){
     +   '<span class="badge">'+esc(r.district)+'</span>'
     +   '<span class="badge '+(categoryOf(r)==="咖啡甜點"?"cat-cafe":"cat-meal")+'">'+esc(categoryOf(r))+'</span>'
     +   '<span class="badge type">'+esc(r.type)+'</span>'
+    +   (closedToday ? '<span class="badge today-closed">今日公休</span>' : '')
+    +   (closedLbl ? '<span class="badge closed-day">'+esc(closedLbl)+'</span>' : '')
     +   (st.eaten ? '<span class="badge done">✓ 吃過了</span>' : '')
     + '</div>'
     + distHtml(r)
@@ -3141,12 +3318,14 @@ function matches(r, q, onlyUneaten){
   if(isKicked(r)) return false;
   if(!inCategory(r)) return false;
   if(onlyUneaten && entry(r).eaten) return false;
-  if(q && (r.name + r.type + categoryOf(r) + r.note + r.district).toLowerCase().indexOf(q) === -1) return false;
+  if(q && (r.name + r.type + categoryOf(r) + r.note + r.district + closedLabel(r)
+      + (isClosedToday(r) ? "今日公休" : "")).toLowerCase().indexOf(q) === -1) return false;
   return true;
 }
 
 function render(){
   buildTabs();
+  updateTodayLine();
   updateCategoryChips();
   var q = document.getElementById("search").value.trim().toLowerCase();
   var onlyUneaten = document.getElementById("onlyUneaten").checked;
